@@ -45,6 +45,8 @@ lake env lean Address.lean
 
 The threshold drops from 36 to 20 and the address still fits in five bits. The generated statement covers every budget limit, every valid original table of that size and arbitrary maps from new jobs into the address pool. It certifies the optimal cost. The constructor specifically reassigns the final jobs. The generator accepts three or four code bits for this variant. The numeric command reports the theoretical minimum address width for a contiguous range without reserved IDs. To build a physical table and a list of addresses for new issues, use `curve.spare_repair(old, rows=8, spares=7)` with a valid 25-job original array.
 
+For a supplemental exhaustive test, run `python3 -B exhaust_nine.py` separately. It checks all 3,072 original nine-job tables across 14 configurations each. The expected numbers are in [Results](RESULTS.md#enumerating-every-four-row-nine-job-input).
+
 ## Price a specific nine-job upgrade
 
 ```sh

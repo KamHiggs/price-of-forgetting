@@ -65,6 +65,10 @@ The 129-job case also requires an eight-bit address. Its 193 versus 14 code valu
 
 [Spare.attainable](../proof/Alias.lean) proves that $p$ new addresses reduce the charge to the stable-ID price for $p$ fewer jobs. The capacity test still uses the full job count. [curve.spare_repair](../curve.py) builds a physical table and the new address list. A separate test checked all 561 pairs of job count and allowed spare count from 3 to 35 jobs at eight codes, with a seeded four-row input for each job count. It read the old IDs literally, checked the parked entries, counted damaged types and checked coverage via new addresses. Even 33 spares could not make 36 jobs feasible. The test covers all those sizes and spare counts. The theorem covers all valid inputs under this rule.
 
+### Enumerating every four-row nine-job input
+
+The supplemental [exhaustive check](../exhaust_nine.py) enumerates all 24 orders of the four anchor pairs. It directly tests all 16 binary columns for compatibility with both anchors. Exactly two qualify per order. Independent choices at seven leaf positions give $24 \times 2^7 = 3072$ original tables. For each one it builds upgrades with six and eight codes, with zero to six spares. All 43,008 plans meet the expected charge and cover every new pair. The test checks 1,548,288 pairs and 2,580,480 old type readings across these plans. These counts include repeated work on related inputs. The test enumerates original tables and checks one constructed solution per setting. Universal optimality comes from the Lean lower bound.
+
 ### Arbitrary new address maps
 
 [Routing.any_routing](../proof/Routing.lean) proves that a full remapping under the same job-only address rule cannot improve the optimum. The 561 checks above exercise the simple attaining design. The converse quantifies over every allowed remapping in Lean. For 25 jobs and seven spares, the verifier checks the threshold of 20 and rejects 19. See the [argument](THEORY.md#what-if-every-job-can-move).
