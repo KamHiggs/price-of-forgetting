@@ -2,7 +2,7 @@
 
 [![Verify Lean and examples](https://github.com/KamHiggs/price-of-forgetting/actions/workflows/verify.yml/badge.svg?branch=main)](https://github.com/KamHiggs/price-of-forgetting/actions/workflows/verify.yml)
 
-**How many old handoffs break when two systems expand what they can say with the same short codes?**
+**How many old reports must change when an upgraded system reuses yesterday’s codes?**
 
 *Kamden Higgs · Higgs AI Research · Research draft · Lean 4.24.0*
 
@@ -12,7 +12,9 @@ A release is marked ready. Someone withdraws the primary report, then the backup
 
 [![The same ID and code yield Ready and Hold after both reports are withdrawn.](docs/receipt.png)](https://github.com/KamHiggs/price-of-forgetting/releases/download/v0.1.0/lab.html)
 
-Open [lab.html](lab.html) locally and withdraw both reports. Reissue the receipt, protect job 6 in the planner, then try the two sliders in section 05. The lab runs offline, with no account or model.
+Save the [offline lab](https://github.com/KamHiggs/price-of-forgetting/releases/download/v0.1.0/lab.html), open the file in your browser and withdraw both reports. Reissue the receipt, protect job 6 in the planner, then try the two sliders in section 05. The lab runs offline, with no account or model.
+
+**Why check this before an upgrade?** A test that replays only today’s answer will miss this failure. Withdraw the evidence that currently supports the answer and replay the same record. Here we can prove exactly how many old meanings are at risk, then build a repair that reaches that limit.
 
 ## What seven spare addresses buy
 
@@ -74,7 +76,7 @@ Run `python3 -B exhaust_nine.py` for the separate exhaustive construction check.
 
 | Question | Entry point |
 | --- | --- |
-| What is the lowest number of old types we can retire? | [General formula and constructor](curve.py) |
+| How few old types must we change? | [General formula and constructor](curve.py) |
 | Can a third party check that price for a bit budget? | [Lean statement generator](quote.py) |
 | Which protected records may we keep, and at what cost? | [Nine-job planner](migration.py) and [checked instance](proof/Example.lean) |
 | What if minimizing disruption and minimizing money disagree? | [Two pricing regimes](docs/THEORY.md#weighted-prices) and [counterexample](outer.py) |
