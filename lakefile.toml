@@ -1,8 +1,8 @@
 name = "price_of_forgetting"
-version = "0.1.0"
+version = "0.2.0"
 defaultTargets = ["PriceOfForgetting"]
 
 [[lean_lib]]
 name = "PriceOfForgetting"
 srcDir = "proof"
-roots = ["Forgetting", "Repair", "Plan", "Chains", "Family", "Frontier", "Billing", "Example", "Frontier9", "Slots", "Optimum", "Boundary", "Meaning", "Prism", "Saturation", "Completion", "Curve", "Width", "Alias", "Routing", "Readings", "Review", "PriceOfForgetting"]
+roots = ["Forgetting", "Repair", "Plan", "Chains", "Family", "Frontier", "Billing", "Example", "Frontier9", "Slots", "Optimum", "Boundary", "Meaning", "Prism", "Saturation", "Completion", "Curve", "Width", "Alias", "Routing", "Readings", "Review", "Defense", "Packing", "Palette", "Layers", "Parts", "Pairs", "Regular", "Copies", "Deletion", "GraphReview", "PriceOfForgetting"]

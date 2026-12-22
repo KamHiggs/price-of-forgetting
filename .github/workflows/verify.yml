@@ -40,6 +40,7 @@ jobs:
           set -euo pipefail
           lake build
           lake env lean proof/Review.lean
+          lake env lean proof/GraphReview.lean
           python3 -B quote.py 25 3 --spares 7 --lean > Address.lean
           lake env lean Address.lean
           python3 -B certify.py examples/inventory.json > Inventory.lean

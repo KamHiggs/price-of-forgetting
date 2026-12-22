@@ -86,3 +86,18 @@ Set `SHOTS` to a local folder to retain browser images. Browser screenshots can 
 ## Verification boundaries
 
 The theorem checks the formal statement with its hypotheses. Reproducibility checks protect against accidental drift, not coordinated edits to both a claim and its tests. Have another reader compare the formal definitions and generated parameters with the intended application. Real deployments need a separate process to identify outstanding copies and enforce retirements, trusted versioning and review of business semantics.
+
+## Graph extension
+
+```sh
+python3 -B twins.py
+python3 -B graph_checks.py
+python3 -B seven.py
+lake build
+lake env lean proof/GraphReview.lean
+```
+
+* [twins.py](../twins.py) reads the literal [Lean masks](../proof/Regular.lean). It checks all required pairs and prices from raw bits on one representative starting table. At six codes the lower check discards anchor constraints and enumerates compatible sets of columns up to complement, charging the cheaper orientation of each class. At eight codes it checks the maximum compatible untouched set across all 16 tails. At ten codes the witness costs zero. Compare [the emitted tables and edge lists](../results/twins.json). For the two 20-job graphs, a failed search for any independent set of size five also checks the independence upper bound.
+* [graph_checks.py](../graph_checks.py) includes changed initial graphs, one missing target pair and all 32,768 labeled graphs on six ordinary jobs. [seven.py](../seven.py) separately tests seven ordinary jobs, two anchors and six codes. It compares a relaxed lower calculation (a touched job can handle any edge) with feasible decoder columns assigned to set partitions. Both allow all subgraphs through a downward pass over masks. Only the seven-clique leaves a gap. The independent enumeration of compatible columns closes it. [Histogram](../results/seven.json).
+* These calculations share the input graphs and some Python helper functions. They provide computational checks separate from Lean. The exhaustive sweeps use one old table per size. They do not enumerate all possible upgraded tables.
+* `verify.py` runs the above, regenerates [the figure](twins.svg) from [draw.py](../draw.py) and compares the saved Lean output. It also requires Lean to reject an understated allowance, an overstated allowance and two incorrect edge claims. The Python tests deliberately corrupt a clique, an independent group, a pattern assignment and a feasible table's cost. The original lab and PDF cover the earlier complete-target problem. The [graph note](GRAPH.md) covers the extension.

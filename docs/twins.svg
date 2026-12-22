@@ -1,0 +1,113 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="530" viewBox="0 0 1080 530" role="img" aria-labelledby="title desc">
+<title id="title">A three-bit upgrade. Two old readings change versus one.</title>
+<desc id="desc">Each horizontal row is a clique. Left lengths 7, 7, 3, 3. Right lengths 7, 6, 5, 2. Each row with seven jobs forces at least one edit. The final column attains that bound.</desc>
+<rect width="1080" height="530" rx="20" fill="#111b23"/>
+<g font-family="DejaVu Sans,Arial,sans-serif" fill="#f9f5ea">
+<text x="38" y="43" fill="#ffcb73" font-size="17" font-weight="700" text-anchor="start">THE PRICE OF FORGETTING    /    04 → 08 CODES</text>
+<text x="1042" y="43" fill="#ffcb73" font-size="17" font-weight="700" text-anchor="end">HIGGS AI</text>
+<text x="38" y="91" fill="#ffffff" font-size="36" font-weight="700" text-anchor="start">Same local counts. Different minimum repairs.</text>
+<text x="38" y="126" fill="#bfd2d8" font-size="21" font-weight="400" text-anchor="start">Each row needs distinct patterns. Six fit without changing old answers.</text>
+<path d="M38 149H1042 M540 167V442 M38 465H1042" stroke="#405462"/>
+<text x="38" y="195" fill="#ffffff" font-size="25" font-weight="700" text-anchor="start">A    /    2 changed readings</text>
+<text x="498" y="194" fill="#ffcb73" font-size="20" font-weight="700" text-anchor="end">4 types</text>
+<text x="38" y="250" fill="#bfd2d8" font-size="17" font-weight="700" text-anchor="start">K7</text>
+<path d="M103 244h366" stroke="#729b9e" stroke-width="2"/>
+<circle cx="103" cy="244" r="21" fill="#16343b" stroke="#84dfce" stroke-width="1.5"/>
+<text x="103" y="250" fill="#84dfce" font-size="17" font-weight="700" text-anchor="middle">2</text>
+<circle cx="164" cy="244" r="21" fill="#16343b" stroke="#84dfce" stroke-width="1.5"/>
+<text x="164" y="250" fill="#84dfce" font-size="17" font-weight="700" text-anchor="middle">6</text>
+<circle cx="225" cy="244" r="21" fill="#16343b" stroke="#84dfce" stroke-width="1.5"/>
+<text x="225" y="250" fill="#84dfce" font-size="17" font-weight="700" text-anchor="middle">10</text>
+<circle cx="286" cy="244" r="21" fill="#16343b" stroke="#84dfce" stroke-width="1.5"/>
+<text x="286" y="250" fill="#84dfce" font-size="17" font-weight="700" text-anchor="middle">14</text>
+<circle cx="347" cy="244" r="21" fill="#16343b" stroke="#84dfce" stroke-width="1.5"/>
+<text x="347" y="250" fill="#84dfce" font-size="17" font-weight="700" text-anchor="middle">16</text>
+<circle cx="408" cy="244" r="21" fill="#16343b" stroke="#84dfce" stroke-width="1.5"/>
+<text x="408" y="250" fill="#84dfce" font-size="17" font-weight="700" text-anchor="middle">18</text>
+<rect x="447" y="222" width="44" height="44" rx="7" fill="#ffcb73"/>
+<text x="469" y="250" fill="#111b23" font-size="17" font-weight="700" text-anchor="middle">20</text>
+<text x="38" y="307" fill="#bfd2d8" font-size="17" font-weight="700" text-anchor="start">K7</text>
+<path d="M103 301h366" stroke="#729b9e" stroke-width="2"/>
+<circle cx="103" cy="301" r="21" fill="#16343b" stroke="#84dfce" stroke-width="1.5"/>
+<text x="103" y="307" fill="#84dfce" font-size="17" font-weight="700" text-anchor="middle">3</text>
+<circle cx="164" cy="301" r="21" fill="#16343b" stroke="#84dfce" stroke-width="1.5"/>
+<text x="164" y="307" fill="#84dfce" font-size="17" font-weight="700" text-anchor="middle">7</text>
+<circle cx="225" cy="301" r="21" fill="#16343b" stroke="#84dfce" stroke-width="1.5"/>
+<text x="225" y="307" fill="#84dfce" font-size="17" font-weight="700" text-anchor="middle">11</text>
+<circle cx="286" cy="301" r="21" fill="#16343b" stroke="#84dfce" stroke-width="1.5"/>
+<text x="286" y="307" fill="#84dfce" font-size="17" font-weight="700" text-anchor="middle">15</text>
+<circle cx="347" cy="301" r="21" fill="#16343b" stroke="#84dfce" stroke-width="1.5"/>
+<text x="347" y="307" fill="#84dfce" font-size="17" font-weight="700" text-anchor="middle">17</text>
+<circle cx="408" cy="301" r="21" fill="#16343b" stroke="#84dfce" stroke-width="1.5"/>
+<text x="408" y="307" fill="#84dfce" font-size="17" font-weight="700" text-anchor="middle">19</text>
+<rect x="447" y="279" width="44" height="44" rx="7" fill="#ffcb73"/>
+<text x="469" y="307" fill="#111b23" font-size="17" font-weight="700" text-anchor="middle">21</text>
+<text x="38" y="364" fill="#bfd2d8" font-size="17" font-weight="700" text-anchor="start">K3</text>
+<path d="M103 358h122" stroke="#729b9e" stroke-width="2"/>
+<circle cx="103" cy="358" r="21" fill="#16343b" stroke="#84dfce" stroke-width="1.5"/>
+<text x="103" y="364" fill="#84dfce" font-size="17" font-weight="700" text-anchor="middle">4</text>
+<circle cx="164" cy="358" r="21" fill="#16343b" stroke="#84dfce" stroke-width="1.5"/>
+<text x="164" y="364" fill="#84dfce" font-size="17" font-weight="700" text-anchor="middle">8</text>
+<circle cx="225" cy="358" r="21" fill="#16343b" stroke="#84dfce" stroke-width="1.5"/>
+<text x="225" y="364" fill="#84dfce" font-size="17" font-weight="700" text-anchor="middle">12</text>
+<text x="38" y="421" fill="#bfd2d8" font-size="17" font-weight="700" text-anchor="start">K3</text>
+<path d="M103 415h122" stroke="#729b9e" stroke-width="2"/>
+<circle cx="103" cy="415" r="21" fill="#16343b" stroke="#84dfce" stroke-width="1.5"/>
+<text x="103" y="421" fill="#84dfce" font-size="17" font-weight="700" text-anchor="middle">5</text>
+<circle cx="164" cy="415" r="21" fill="#16343b" stroke="#84dfce" stroke-width="1.5"/>
+<text x="164" y="421" fill="#84dfce" font-size="17" font-weight="700" text-anchor="middle">9</text>
+<circle cx="225" cy="415" r="21" fill="#16343b" stroke="#84dfce" stroke-width="1.5"/>
+<text x="225" y="421" fill="#84dfce" font-size="17" font-weight="700" text-anchor="middle">13</text>
+<text x="575" y="195" fill="#ffffff" font-size="25" font-weight="700" text-anchor="start">B    /    1 changed reading</text>
+<text x="1035" y="194" fill="#ffcb73" font-size="20" font-weight="700" text-anchor="end">2 types</text>
+<text x="575" y="250" fill="#bfd2d8" font-size="17" font-weight="700" text-anchor="start">K7</text>
+<path d="M640 244h366" stroke="#729b9e" stroke-width="2"/>
+<circle cx="640" cy="244" r="21" fill="#16343b" stroke="#84dfce" stroke-width="1.5"/>
+<text x="640" y="250" fill="#84dfce" font-size="17" font-weight="700" text-anchor="middle">2</text>
+<circle cx="701" cy="244" r="21" fill="#16343b" stroke="#84dfce" stroke-width="1.5"/>
+<text x="701" y="250" fill="#84dfce" font-size="17" font-weight="700" text-anchor="middle">6</text>
+<circle cx="762" cy="244" r="21" fill="#16343b" stroke="#84dfce" stroke-width="1.5"/>
+<text x="762" y="250" fill="#84dfce" font-size="17" font-weight="700" text-anchor="middle">10</text>
+<circle cx="823" cy="244" r="21" fill="#16343b" stroke="#84dfce" stroke-width="1.5"/>
+<text x="823" y="250" fill="#84dfce" font-size="17" font-weight="700" text-anchor="middle">13</text>
+<circle cx="884" cy="244" r="21" fill="#16343b" stroke="#84dfce" stroke-width="1.5"/>
+<text x="884" y="250" fill="#84dfce" font-size="17" font-weight="700" text-anchor="middle">16</text>
+<circle cx="945" cy="244" r="21" fill="#16343b" stroke="#84dfce" stroke-width="1.5"/>
+<text x="945" y="250" fill="#84dfce" font-size="17" font-weight="700" text-anchor="middle">19</text>
+<rect x="984" y="222" width="44" height="44" rx="7" fill="#ffcb73"/>
+<text x="1006" y="250" fill="#111b23" font-size="17" font-weight="700" text-anchor="middle">21</text>
+<text x="575" y="307" fill="#bfd2d8" font-size="17" font-weight="700" text-anchor="start">K6</text>
+<path d="M640 301h305" stroke="#729b9e" stroke-width="2"/>
+<circle cx="640" cy="301" r="21" fill="#16343b" stroke="#84dfce" stroke-width="1.5"/>
+<text x="640" y="307" fill="#84dfce" font-size="17" font-weight="700" text-anchor="middle">3</text>
+<circle cx="701" cy="301" r="21" fill="#16343b" stroke="#84dfce" stroke-width="1.5"/>
+<text x="701" y="307" fill="#84dfce" font-size="17" font-weight="700" text-anchor="middle">7</text>
+<circle cx="762" cy="301" r="21" fill="#16343b" stroke="#84dfce" stroke-width="1.5"/>
+<text x="762" y="307" fill="#84dfce" font-size="17" font-weight="700" text-anchor="middle">11</text>
+<circle cx="823" cy="301" r="21" fill="#16343b" stroke="#84dfce" stroke-width="1.5"/>
+<text x="823" y="307" fill="#84dfce" font-size="17" font-weight="700" text-anchor="middle">14</text>
+<circle cx="884" cy="301" r="21" fill="#16343b" stroke="#84dfce" stroke-width="1.5"/>
+<text x="884" y="307" fill="#84dfce" font-size="17" font-weight="700" text-anchor="middle">17</text>
+<circle cx="945" cy="301" r="21" fill="#16343b" stroke="#84dfce" stroke-width="1.5"/>
+<text x="945" y="307" fill="#84dfce" font-size="17" font-weight="700" text-anchor="middle">20</text>
+<text x="575" y="364" fill="#bfd2d8" font-size="17" font-weight="700" text-anchor="start">K5</text>
+<path d="M640 358h244" stroke="#729b9e" stroke-width="2"/>
+<circle cx="640" cy="358" r="21" fill="#16343b" stroke="#84dfce" stroke-width="1.5"/>
+<text x="640" y="364" fill="#84dfce" font-size="17" font-weight="700" text-anchor="middle">4</text>
+<circle cx="701" cy="358" r="21" fill="#16343b" stroke="#84dfce" stroke-width="1.5"/>
+<text x="701" y="364" fill="#84dfce" font-size="17" font-weight="700" text-anchor="middle">8</text>
+<circle cx="762" cy="358" r="21" fill="#16343b" stroke="#84dfce" stroke-width="1.5"/>
+<text x="762" y="364" fill="#84dfce" font-size="17" font-weight="700" text-anchor="middle">12</text>
+<circle cx="823" cy="358" r="21" fill="#16343b" stroke="#84dfce" stroke-width="1.5"/>
+<text x="823" y="364" fill="#84dfce" font-size="17" font-weight="700" text-anchor="middle">15</text>
+<circle cx="884" cy="358" r="21" fill="#16343b" stroke="#84dfce" stroke-width="1.5"/>
+<text x="884" y="364" fill="#84dfce" font-size="17" font-weight="700" text-anchor="middle">18</text>
+<text x="575" y="421" fill="#bfd2d8" font-size="17" font-weight="700" text-anchor="start">K2</text>
+<path d="M640 415h61" stroke="#729b9e" stroke-width="2"/>
+<circle cx="640" cy="415" r="21" fill="#16343b" stroke="#84dfce" stroke-width="1.5"/>
+<text x="640" y="421" fill="#84dfce" font-size="17" font-weight="700" text-anchor="middle">5</text>
+<circle cx="701" cy="415" r="21" fill="#16343b" stroke="#84dfce" stroke-width="1.5"/>
+<text x="701" y="421" fill="#84dfce" font-size="17" font-weight="700" text-anchor="middle">9</text>
+<text x="38" y="505" fill="#bfd2d8" font-size="18" font-weight="400" text-anchor="start">Circle = kept     /     Square = edited     /     Numbers are job IDs. Anchors 0 and 1 are omitted.</text>
+</g>
+</svg>

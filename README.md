@@ -2,11 +2,39 @@
 
 [![Verify Lean and examples](https://github.com/KamHiggs/price-of-forgetting/actions/workflows/verify.yml/badge.svg?branch=main)](https://github.com/KamHiggs/price-of-forgetting/actions/workflows/verify.yml)
 
-**How many old reports must change when an upgraded system reuses yesterday’s codes?**
+**Two networks match on jobs, connections per job and local triangle counts. Why does one upgrade force twice as many changes?**
 
-*Kamden Higgs · Higgs AI Research · Research draft · Lean 4.24.0*
+Kamden Higgs · Higgs AI Research · [v0.2.0 research prerelease](https://github.com/KamHiggs/price-of-forgetting/releases/tag/v0.2.0) · Lean 4.24.0
 
-[Download the offline lab](https://github.com/KamHiggs/price-of-forgetting/releases/download/v0.1.0/lab.html) · [Read the paper](docs/research-note.pdf) · [Audit the theorem](proof/Review.lean) · [Reproduce](docs/REPRODUCE.md)
+[Read the proof by hand](docs/GRAPH.md) · [Find each theorem](docs/BLUEPRINT.md) · [Inspect Lean output](docs/GRAPH_AUDIT.txt) · [Reproduce](docs/REPRODUCE.md) · [Try the original offline lab](https://github.com/KamHiggs/price-of-forgetting/releases/download/v0.1.0/lab.html)
+
+An old system has **four numeric codes**. A sender must encode two yes/no answers so that a receiver can read either one. Two central jobs pair with one another and with each of 20 ordinary jobs. We keep those pairings and add 140 pairings among the ordinary jobs. IDs stay fixed. There is no version field.
+
+Give the upgrade **all eight three-bit codes**. Every ordinary job has 14 new neighbors in both designs. Both have 424 triangles, the same sorted per-job triangle counts and the same minimum of seven colors. Yet the best possible upgrades change **two old readings versus one**, or **four old report types versus two**.
+
+[![A needs two edits and B needs one. Rows are cliques. The seventh job in a row requires an edit.](docs/twins.svg)](docs/GRAPH.md)
+
+**Why?** Only six distinct patterns in a group of mutually paired jobs can keep all four old answers. A has two disjoint groups of seven. B needs just one such group in its certificate. The [explicit tables](results/twins.json) attain both lower bounds. Each changed ordinary reading affects its two old anchor pairings.
+
+| Usable codes | Minimum changed readings in A | In B | What it tests |
+|---|---:|---:|---|
+| 6 | 14 | 13 | A simple deletion count predicts 12 for both and misses both |
+| **8** | **2** | **1** | One extra forced edit doubles the smaller cost |
+| 10 | 0 | 0 | Both upgrades can preserve every old reading |
+
+Replace every ordinary job with n independent copies and the entries multiply by n. [Lean checks the family](proof/Copies.lean) for **every** positive n and every valid four-row starting table. The ratio at eight codes stays two. The difference is n out of 80n + 8 old readings. These are counts within a constructed example. They do not estimate financial losses.
+
+### What generalizes
+
+* [Exact prices for complete multipartite targets](proof/Parts.lean) and more generally any target with [matching cliques and colors](proof/Layers.lean) within capacity.
+* [A preservation criterion](proof/Defense.lean) for paired columns with the stated structure and [a small-change optimum](proof/Deletion.lean). A five-cycle explains why clique bounds alone can fail.
+* [Two independent checks](docs/REPRODUCE.md#graph-extension) using raw bits and a sweep of all 2,097,152 labeled seven-job graphs for a fixed old book. [Related work](docs/RELATED.md#graph-extension) situates the claim in graph covering arrays and cost coloring. A universal price formula for arbitrary added graphs remains open here.
+
+**Research status.** AI-assisted, with explicit assumptions and counterexamples. No independent peer review or priority claim. [Defend the assumptions](docs/DEFENSE.md) · [Review the proof boundaries](docs/BLUEPRINT.md#evidence-levels)
+
+## What the original experiment asks
+
+[Read the v0.1 paper](docs/research-note.pdf) · [Original Lean statements](proof/Review.lean) · [Preserved v0.1.0 release](https://github.com/KamHiggs/price-of-forgetting/releases/tag/v0.1.0)
 
 A release is marked ready. Someone withdraws the primary report, then the backup. The old decoder still sees a reserve check. The new one says to hold the job. Both received the same **job 6, code 2**. Which meaning was lost?
 
@@ -43,7 +71,7 @@ In the nine-job [worked example](docs/RESULTS.md#one-cell-two-reports), two diff
 
 Both **report types** need a new code if either job can still be selected. Only **one stored reading** changes if the job was fixed when the receipt was stored. It is the key `(6, 2)`. Code 4 restores both reports in this plan. Every outstanding copy that could use the broken reading needs a remedy. The number of copies is unknown.
 
-## The mathematical claim
+## The complete-target formula
 
 The old graph consists of triangles sharing one edge. It has two adjacent central jobs and $k\geq 1$ other jobs, each connected to both. The target is the complete graph on the same jobs. Every pair must support all four status assignments. The four old rows are an essential assumption.
 
@@ -65,6 +93,7 @@ Python 3.9+ requires only its standard library for the planner and tests. Full v
 
 ```sh
 python3 -B verify.py                 # clean Lean build, axiom audit, tests and controls
+python3 -B twins.py                  # graph witnesses and independent lower checks
 python3 -B quote.py 25 3             # 25 total jobs, 3 code bits, 36 of 188 types
 python3 -B quote.py 25 3 --spares 7  # 20 of 188 with a generation-aware issuer
 python3 -B migration.py examples/inventory.json

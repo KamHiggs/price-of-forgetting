@@ -1,0 +1,17 @@
+{
+  "jobs_beside_two_anchors": 7,
+  "upgraded_codes": 6,
+  "labeled_graphs": 2097152,
+  "column_layout": "four fixed old rows, two free suffix bits",
+  "relaxation_gaps_before_clique_check": 1,
+  "sole_gap": "K7, relaxed 5 versus attainable 6 cells",
+  "remaining_gaps_after_clique_check": 0,
+  "minimum_cells_histogram": {
+    "0": 103237,
+    "1": 870530,
+    "2": 973028,
+    "3": 149936,
+    "4": 420,
+    "6": 1
+  }
+}

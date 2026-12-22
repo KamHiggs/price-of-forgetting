@@ -1,0 +1,145 @@
+def Defense.Meets : Defense.Graph → Nat → Nat → Handoff.Table → Prop :=
+fun E last n U => ∀ (i j : Nat), i < j → j ≤ last → E i j → Handoff.Covers U n i j
+def Defense.grow : Defense.Graph → Defense.Graph :=
+fun E i j => i < 2 ∨ E i j
+def Defense.Shape : Defense.Graph → Handoff.Table → Nat → Nat → Prop :=
+fun E T last q =>
+  ∀ (i j : Nat),
+    i < j →
+      j ≤ last →
+        E i j →
+          Handoff.Covers (Handoff.norm T) q i j ∨
+            Handoff.Tied (Handoff.norm T) q i j ∧ ∀ (b : Bool), ∃ s, s < q ∧ Handoff.norm T s i = b
+def Defense.conflict : Defense.Graph → Handoff.Table → Nat → Defense.Graph :=
+fun E T q i j => E i j ∧ Handoff.Tied (Handoff.norm T) q i j
+def Palette.Exact : Defense.Graph → Handoff.Table → Nat → Nat → Nat → Prop :=
+fun E T last m k =>
+  (∃ U,
+      Defense.Meets (Defense.grow E) last (4 + 2 * m) U ∧
+        Family.totalFee T U (last + 1) = 2 * k ∧ Readings.cells T U (last + 1) = k) ∧
+    ∀ (U : Handoff.Table),
+      Defense.Meets (Defense.grow E) last (4 + 2 * m) U →
+        2 * k ≤ Family.totalFee T U (last + 1) ∧ k ≤ Readings.cells T U (last + 1)
+def Palette.toll : Nat → Nat → Nat :=
+fun m j => if j < Cube.bin (2 * m) m then 0 else if j < Cube.bin (2 * m) m + 4 * Cube.bin (2 * m) (m - 1) then 1 else 2
+def Palette.bill : (Nat → Nat) → Nat → Nat → Nat :=
+fun f last m => Packing.sum (fun i => if 2 ≤ i then Palette.toll m (f i) else 0) (last + 1)
+def Packing.Pack : Defense.Graph → Nat → Packing.Groups → Nat → Nat → Prop :=
+fun E last g h r =>
+  (∀ (t : Nat), t < h → ∀ (i j : Nat), 2 ≤ i → i < j → j ≤ last → g t i = true → g t j = true → E i j) ∧
+    ∀ (i : Nat), i ≤ last → Packing.sum (fun t => Packing.incidence g t i) h ≤ r
+def Layers.Aligned : Defense.Graph → Nat → Nat → Nat → (Nat → Nat) → (Nat → Nat) → Prop :=
+fun E last q h f level =>
+  Palette.Proper E last q f ∧
+    (∀ (i j : Nat), 2 ≤ i → i < j → j ≤ last → level i = level j → E i j) ∧
+      ∀ (i : Nat), 2 ≤ i → i ≤ last → level i < h ∧ f i < Packing.count (Layers.row level) (level i) (last + 1)
+def Parts.Desc : (Nat → Nat) → Nat → Nat → Prop :=
+fun f last q =>
+  (∀ (i : Nat), 2 ≤ i → i ≤ last → f i < q) ∧
+    ∀ (j k : Nat), j ≤ k → k < q → Parts.pop f k (last + 1) ≤ Parts.pop f j (last + 1)
+def Parts.graph : (Nat → Nat) → Defense.Graph :=
+fun f i j => f i ≠ f j
+def Regular.target : List Nat → Defense.Graph :=
+fun v i j => Regular.bit v (i - 2) (j - 2) = true
+def Regular.Metric : List Nat → Prop :=
+fun v =>
+  (∀ (i : Fin 20), Regular.bit v ↑i ↑i = false ∧ Regular.degree v ↑i = 14) ∧
+    (∀ (i j : Fin 20), Regular.bit v ↑i ↑j = Regular.bit v ↑j ↑i) ∧
+      List.foldr Regular.insertAsc [] (List.map (Regular.twice v) (List.range 20)) =
+        [122, 124, 124, 124, 126, 126, 126, 126, 126, 126, 126, 126, 128, 130, 130, 130, 130, 130, 132, 132]
+def Regular.twice : List Nat → Nat → Nat :=
+fun v i =>
+  Packing.sum
+    (fun j =>
+      if Regular.bit v i j = true then
+        Packing.sum (fun k => if (Regular.bit v i k && Regular.bit v j k) = true then 1 else 0) 20
+      else 0)
+    20
+def Copies.expand : List Nat → Defense.Graph :=
+fun v i j => Regular.target v (Copies.base i) (Copies.base j)
+Review.starts_exist (last : Nat) : Handoff.Stage Review.start 4 0 last
+Defense.preserve_iff {T : Handoff.Table} {E : Defense.Graph} {q r last : Nat} (shape : Defense.Shape E T last q) :
+  (∃ U, Defense.Meets E last (q + r) U ∧ ∀ (i : Nat), i ≤ last → Defense.Same T U q i) ↔
+    Defense.Colors (Defense.conflict E T q) last (Cube.bin r (r / 2))
+Defense.shape_four {T : Handoff.Table} {last : Nat} (E : Defense.Graph)
+  (used : ∀ (i : Nat), i ≤ last → ∃ j, Handoff.Covers T 4 i j ∨ Handoff.Covers T 4 j i) : Defense.Shape E T last 4
+Defense.forced {T U : Handoff.Table} {E : Defense.Graph} {last m : Nat} (lo : 2 ≤ last) (old : Handoff.Stage T 4 0 last)
+  (new : Defense.Meets (Defense.grow E) last (4 + 2 * m) U) :
+  Defense.Colors (Defense.rest E (Family.touched T U last)) last (Cube.bin (2 * m) m)
+Defense.suffice {T : Handoff.Table} {E : Defense.Graph} {last m : Nat} (hm : 0 < m) (lo : 2 ≤ last)
+  (old : Handoff.Stage T 4 0 last) (P : Nat → Prop) (leaves : ∀ (i : Nat), P i → Family.Leaf last i)
+  (keep : Defense.Colors (Defense.rest E P) last (Cube.bin (2 * m) m))
+  (edit : Defense.Colors (Defense.selected E P) last (4 * Cube.bin (2 * m) (m - 1))) :
+  ∃ U,
+    Defense.Meets (Defense.grow E) last (4 + 2 * m) U ∧
+      Family.totalFee T U (last + 1) = 2 * Family.tally P (last + 1) ∧
+        Readings.cells T U (last + 1) = Family.tally P (last + 1)
+Defense.budget_iff {T : Handoff.Table} {E : Defense.Graph} {last m t fee keys : Nat} (cost : t = min (fee / 2) keys)
+  (hm : 0 < m) (lo : 2 ≤ last) (old : Handoff.Stage T 4 0 last) (small : t ≤ 4 * Cube.bin (2 * m) (m - 1)) :
+  (∃ U,
+      Defense.Meets (Defense.grow E) last (4 + 2 * m) U ∧
+        Family.totalFee T U (last + 1) ≤ fee ∧ Readings.cells T U (last + 1) ≤ keys) ↔
+    ∃ P,
+      (∀ (i : Nat), P i → Family.Leaf last i) ∧
+        Family.tally P (last + 1) ≤ t ∧ Defense.Colors (Defense.rest E P) last (Cube.bin (2 * m) m)
+Defense.one_missing {T : Handoff.Table} (old : Handoff.Stage T 4 0 8) :
+  (∃ U, Defense.Meets (fun i j => ¬(i = 2 ∧ j = 8)) 8 8 U ∧ Family.totalFee T U 9 = 0 ∧ Readings.cells T U 9 = 0) ∧
+    (∃ U, Handoff.Complete U 8 8 ∧ Family.totalFee T U 9 = 2) ∧
+      ∀ (V : Handoff.Table), Handoff.Complete V 8 8 → 2 ≤ Family.totalFee T V 9
+Deletion.exact_small {T : Handoff.Table} {last m k : Nat} {E : Defense.Graph} (hm : 0 < m) (lo : 2 ≤ last)
+  (old : Handoff.Stage T 4 0 last) (minim : Deletion.Minimum E last (Cube.bin (2 * m) m) k)
+  (small : k ≤ 4 * Cube.bin (2 * m) (m - 1)) : Palette.Exact E T last m k
+Deletion.five_cycle {S : Handoff.Table} (old : Handoff.Stage S 4 0 6) : Palette.Exact Deletion.cycle S 6 1 1
+Packing.packing {T U : Handoff.Table} {m last : Nat} {E : Defense.Graph} {g : Packing.Groups} {h r : Nat}
+  (lo : 2 ≤ last) (old : Handoff.Stage T 4 0 last) (pack : Packing.Pack E last g h r)
+  (new : Defense.Meets (Defense.grow E) last (4 + 2 * m) U) :
+  Packing.quotePack g h (last + 1) m ≤ r * Family.totalFee T U (last + 1) ∧
+    Packing.quotePack g h (last + 1) m ≤ 2 * (r * Readings.cells T U (last + 1))
+Palette.coloring {T : Handoff.Table} {last q m : Nat} {E : Defense.Graph} {f : Nat → Nat} (lo : 2 ≤ last)
+  (old : Handoff.Stage T 4 0 last) (hm : 0 < m) (cap : q + 2 ≤ Cube.bin (3 + 2 * m) (m + 1))
+  (c : Palette.Proper E last q f) :
+  ∃ U,
+    Defense.Meets (Defense.grow E) last (4 + 2 * m) U ∧
+      Family.totalFee T U (last + 1) ≤ 2 * Palette.bill f last m ∧ Readings.cells T U (last + 1) ≤ Palette.bill f last m
+Palette.sandwich {T : Handoff.Table} {last q m : Nat} {E : Defense.Graph} {g : Packing.Groups} {f : Nat → Nat}
+  {h r k : Nat} (lo : 2 ≤ last) (old : Handoff.Stage T 4 0 last) (hm : 0 < m)
+  (cap : q + 2 ≤ Cube.bin (3 + 2 * m) (m + 1)) (c : Palette.Proper E last q f) (pack : Packing.Pack E last g h r)
+  (pos : 0 < r) (upper : Palette.bill f last m ≤ k) (lower : r * (2 * k) ≤ Packing.quotePack g h (last + 1) m) :
+  Palette.Exact E T last m k
+Layers.marginal (m n : Nat) : Upgrade.price n m = 2 * Packing.sum (Palette.toll m) n
+Layers.aligned {T : Handoff.Table} {last m q h : Nat} {E : Defense.Graph} {f l : Nat → Nat} (lo : 2 ≤ last)
+  (old : Handoff.Stage T 4 0 last) (hm : 0 < m) (cap : q + 2 ≤ Cube.bin (3 + 2 * m) (m + 1))
+  (a : Layers.Aligned E last q h f l) : Palette.Exact E T last m (Palette.bill f last m)
+Parts.multipartite {T : Handoff.Table} {last m q : Nat} {f : Nat → Nat} (lo : 2 ≤ last) (old : Handoff.Stage T 4 0 last)
+  (hm : 0 < m) (cap : q + 2 ≤ Cube.bin (3 + 2 * m) (m + 1)) (d : Parts.Desc f last q) :
+  Palette.Exact (Parts.graph f) T last m (Palette.bill f last m)
+Pairs.shared_start :
+  ∃ T,
+    Handoff.Stage T 4 0 21 ∧
+      Palette.Exact (Parts.graph Pairs.a) T 21 1 14 ∧ Palette.Exact (Parts.graph Pairs.b) T 21 1 13
+Regular.metrics : Regular.Metric Regular.left ∧ Regular.Metric Regular.right
+Regular.regular_pair {T : Handoff.Table} (old : Handoff.Stage T 4 0 21) :
+  Palette.Exact (Regular.target Regular.left) T 21 1 14 ∧ Palette.Exact (Regular.target Regular.right) T 21 1 13
+Copies.family {T : Handoff.Table} {n : Nat} (pos : 0 < n) (old : Handoff.Stage T 4 0 (20 * n + 1)) :
+  Palette.Exact (Copies.expand Regular.left) T (20 * n + 1) 1 (n * 14) ∧
+    Palette.Exact (Copies.expand Regular.right) T (20 * n + 1) 1 (n * 13)
+Copies.three_bits {T : Handoff.Table} {n : Nat} (pos : 0 < n) (old : Handoff.Stage T 4 0 (20 * n + 1)) :
+  Palette.Exact (Copies.expand Regular.left) T (20 * n + 1) 2 (n * 2) ∧
+    Palette.Exact (Copies.expand Regular.right) T (20 * n + 1) 2 (n * 1)
+Copies.ten_codes {T : Handoff.Table} {n : Nat} (pos : 0 < n) (old : Handoff.Stage T 4 0 (20 * n + 1)) :
+  Palette.Exact (Copies.expand Regular.left) T (20 * n + 1) 3 0 ∧
+    Palette.Exact (Copies.expand Regular.right) T (20 * n + 1) 3 0
+Copies.across {T : Handoff.Table} {n m x y : Nat} (pos : 0 < n) (old : Handoff.Stage T 4 0 (20 * n + 1)) (hm : 0 < m)
+  (cap : 7 + 2 ≤ Cube.bin (3 + 2 * m) (m + 1)) (xa : Palette.bill Pairs.a 21 m = x)
+  (yb : Palette.bill Pairs.b 21 m = y) :
+  Palette.Exact (Copies.expand Regular.left) T (20 * n + 1) m (n * x) ∧
+    Palette.Exact (Copies.expand Regular.right) T (20 * n + 1) m (n * y)
+'Defense.preserve_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Deletion.exact_small' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Layers.aligned' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Parts.multipartite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Regular.metrics' depends on axioms: [propext]
+'Regular.regular_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Copies.family' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Copies.three_bits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Copies.ten_codes' depends on axioms: [propext, Classical.choice, Quot.sound]

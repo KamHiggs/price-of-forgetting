@@ -54,6 +54,16 @@ MODULES = (
     "Routing",
     "Readings",
     "Review",
+    "Defense",
+    "Packing",
+    "Palette",
+    "Layers",
+    "Parts",
+    "Pairs",
+    "Regular",
+    "Copies",
+    "Deletion",
+    "GraphReview",
     "PriceOfForgetting",
 )
 
@@ -79,6 +89,14 @@ def python_checks():
         print("Reproduced", name, flush=True)
     cfg = dict(examples())["inventory.json"]
     same("proof/Example.lean", certify.certificate(cfg, migration.solve(cfg)))
+    import draw
+    import seven
+    import twins
+
+    same("docs/twins.svg", draw.render())
+    same("results/twins.json", json.dumps(twins.run(), indent=2) + "\n")
+    same("results/seven.json", json.dumps(seven.run(), indent=2) + "\n")
+    print("Reproduced both regular targets and all 2,097,152 seven-job targets.", flush=True)
     import build_lab
 
     same("lab.html", build_lab.render())
@@ -141,7 +159,9 @@ def lean_checks():
                 require(len(set(scope)) == 1, "update scope extraction for " + module)
                 names.append(scope[0] + "." + th)
             (tmp / (module + ".lean")).write_text(source, encoding="utf-8")
-            invoke(module, emit=True)
+            result = invoke(module, emit=True)
+            if module == "GraphReview":
+                same("docs/GRAPH_AUDIT.txt", result)
             print("Checked", module, flush=True)
         audit = "import PriceOfForgetting\n" + "".join("#print axioms " + x + "\n" for x in names)
         (tmp / "Audit.lean").write_text(audit)
@@ -229,6 +249,15 @@ example : Upgrade.price (24-1-7) 2 ≤ 2*9 := by decide +kernel
         (tmp / "Alternate.lean").write_text(certify.certificate(alternate, plan), encoding="utf-8")
         invoke("Alternate")
         print("Checked a second inventory with newly protected receipts.", flush=True)
+        for name, false_claim in (
+            ("Underpay", "Palette.bill Pairs.a 21 1 ≤ 13"),
+            ("WrongEdge", "Regular.bit Regular.left 0 1 = true"),
+            ("MissingClique", "Regular.bit Regular.left 0 4 = false"),
+            ("Overstate", "Palette.bill Pairs.b 21 1 = 14"),
+        ):
+            text = f"import GraphReview\nexample : {false_claim} := by decide +kernel\n"
+            (tmp / (name + ".lean")).write_text(text, encoding="utf-8")
+            invoke(name, reject_at=2)
 
 
 if __name__ == "__main__":

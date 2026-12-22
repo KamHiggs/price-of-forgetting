@@ -1,6 +1,6 @@
 # Related work and the claim to challenge
 
-**Candidate question.** Given a four-row binary covering array on a book graph, how many old edge-row projections must be invalidated to reach a complete graph with a prescribed number of final rows? We give matching bounds for every even row count and for all binary fixed-width budgets. An older result phrased as an extremal distance or a partial qualitative-independence problem could subsume it.
+**Original question, v0.1.** Given a four-row binary covering array on a book graph, how many old edge-row projections must be invalidated to reach a complete graph with a prescribed number of final rows? We give matching bounds for every even row count and for all binary fixed-width budgets. An older result phrased as an extremal distance or a partial qualitative-independence problem could subsume it.
 
 ## Established ideas we use
 
@@ -31,3 +31,13 @@ Before claiming priority, seek an independent combinatorics review, specifically
 6. Determine whether a wrong answer can safely become an explicit request for clarification. Interactive or abstaining receivers obey a different contract.
 
 A useful next research problem is the unrestricted weighted frontier outside the first band. Another is a matching formula for arbitrary odd row counts.
+
+## Graph extension
+
+Three established lines of work matter for v0.2.
+
+1. **Underlying graph problem.** [Meagher's thesis](https://arxiv.org/abs/math/0701553) studies covering arrays on graphs and qualitative independence. A column is a vertex of a host graph. Compatible columns are adjacent. Here each host assignment also incurs a charge for changing an old four-bit prefix.
+2. **Cost coloring and bounds.** [On the cost-chromatic number of graphs](https://www.sciencedirect.com/science/article/pii/S0012365X96000052) studies costs associated with colors. [Wu and Hao](https://arxiv.org/abs/1303.6761) use clique decompositions for lower bounds in minimum sum coloring. The broader idea of certifying an optimum by matching a coloring to a partition has precedents, including [Greene–Kleitman saturation and its limits](https://arxiv.org/abs/math/9807175). The two tier changes here come from the four-row decoder geometry. The proof must lower-bound even those tables that use arbitrary, unbalanced columns or change anchors. A bound on the best coloring alone could leave such tables unpriced.
+3. **General finite formulation.** Compare [minimum-cost homomorphisms](https://arxiv.org/abs/1602.07827). For fixed final N, enumerate the two new anchor columns subject to covering all four outcomes together. For each choice, keep all length-N binary columns that cover both anchors, and join two when they cover each other. An assignment of ordinary jobs into this host that preserves the edges of H is precisely a feasible continuation for those anchors. Charge each assigned column its old-cell disagreements for that job, or the affected old types on its two anchor edges. Add the fixed anchor cells or the anchor-pair fee once. Minimizing over anchor choices is an exact finite formulation for either objective. Joint budgets retain both charges. This reduction by inspection is a useful reference for small cases, with no efficient general optimizer claimed.
+
+**What to look for in prior work.** An earlier calculation of the same migration price under old numeric codes, or a theorem that implies it directly, would narrow the contribution. The candidate results are the decoder-specific cost bounds, their simultaneous attainment on the stated target families and the explicit matched counterexamples. The coloring, clique and array techniques have independent histories. The literature check was targeted, with no systematic priority finding.
