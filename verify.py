@@ -23,6 +23,7 @@ from demo_data import examples
 
 ROOT = Path(__file__).resolve().parent
 LOCKS = {
+    "docs/READINGS.md": "f21fae996c72aeb104a58fed589ac510f792aa96f34152edcab6cd2c617dc71b",
     "docs/ROUTING.md": "fd4a352d87929d4ead1a20d07d7deb14a5cea46dbc725ec1a1b0c5bc9cb91290",
     "docs/ALIAS.md": "facefd3a15c0bf2ea28b9405aa1d50d068304a61f6e0a5a0ccb7f494b62981ea",
     "docs/SATURATION.md": "ed114fdd07b0a06d328a3fa62123a9a10a66c06eaaa6aa6c8d16cf0b9a7d8f16",
@@ -51,6 +52,8 @@ MODULES = (
     "Width",
     "Alias",
     "Routing",
+    "Readings",
+    "Review",
     "PriceOfForgetting",
 )
 
@@ -211,6 +214,11 @@ def lean_checks():
         (tmp / "WrongSparePrice.lean").write_text(bad, encoding="utf-8")
         invoke("WrongSparePrice", reject_at=line)
         print("Checked five generated spare-ID certificates.", flush=True)
+        false = """import Review
+example : Upgrade.price (24-1-7) 2 ≤ 2*9 := by decide +kernel
+"""
+        (tmp / "NineReadings.lean").write_text(false, encoding="utf-8")
+        invoke("NineReadings", reject_at=2)
         alternate = deepcopy(cfg)
         alternate["inventory"][-1][4] = None
         for w in alternate["inventory"]:

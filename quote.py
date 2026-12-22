@@ -28,6 +28,9 @@ def quote(items, bits, spares=0):
         old_types=total,
         possible=fee is not None,
         minimum_types=fee,
+        old_readings=4 * items,
+        minimum_changed_readings=None if fee is None else fee // 2,
+        stable_changed_readings=None if stable is None else stable // 2,
         retained_types=None if fee is None else total - fee,
     )
 

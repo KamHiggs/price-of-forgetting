@@ -71,6 +71,20 @@ The [last extension](ROUTING.md) lets the issuer choose **any** map from new log
 
 An issuer that sees the other endpoint, the status or the code when choosing an ID could convey extra information. This theorem deliberately excludes those channels.
 
+## Two prices with a shared identity directory
+
+Fix the same graph, four original rows, $N=4+2m$ with $m\ge 1$, and $0\le p\le k-1$. Feasibility still requires $k+2\le\binom{3+2m}{m+1}$. Let $C$ count old address and code pairs whose Boolean readings change. Let $F$ be the number of affected old pair-row types. The exact thresholds, attainable together, are
+
+$$
+F_{\min}=P(k-p,m),\qquad C_{\min}=P(k-p,m)/2.
+$$
+
+**Lower bound.** Allow any job-only remapping. For counting, temporarily put the old anchor cells back. This can only decrease $C$. The resulting auxiliary table need not cover the new graph. It still covers all pairs of active old leaf addresses, which suffices for the two capacity arguments above. At most $p$ old leaves are inactive. Consequently the auxiliary table's charge is at least $P(k-p,m)$. Each changed leaf cell in that table affects precisely its two incident reports, with no overlap. Its charge is therefore twice its cell count. This proves the cell bound even for plans that edit both anchors. In general one cannot divide the charge of an arbitrary plan by two.
+
+**Attainment.** Leave both anchors fixed and give the last $p$ leaves fresh addresses for new issues. Keep the old readings for their original addresses. The attaining construction above has charge $P(k-p,m)$, so the two-per-cell identity applies. A directory returns the original job for every old ID and maps each alias to its job. [Readings.unrestricted](../proof/Readings.lean) permits arbitrary maps for bit coverage. [Readings.joint](../proof/Readings.lean) asks for the stronger directory as well. Both have the same feasibility and budget thresholds.
+
+**Observable meaning.** For each new pair and each pair of status bits, `new_outputs` obtains one row that yields the intended decision, basis and inspection duty for either endpoint on every finite list of the specified events. This follows from coverage and the directory. For an old reading, `old_failure` uses [Meaning.change_iff](../proof/Meaning.lean) to show that its output changes exactly when its bit changes and both withdrawals have occurred. Two events already suffice to witness failure. Correct issuance is a separate assumption. See [the counterexample](RESULTS.md#one-cell-two-reports).
+
 ## Weighted prices
 
 Let $d=k-B$ be nonnegative. Give each old type a nonnegative integer price or mark it protected. An edit of cell $(s,i)$ with $i\ge2$ touches the old types on $(0,i)$ and $(1,i)$ at row $s$. The input rates for that choice sum. Protecting either type excludes that choice.
@@ -96,6 +110,8 @@ After normalizing the first row, the unpromoted columns have a common prefix. A 
 | [Family](../proof/Family.lean), [Frontier](../proof/Frontier.lean) | `Family.capacity`, `any_selection`, `domination` | Lock, construction, inner pricing reduction |
 | [Slots](../proof/Slots.lean), [Optimum](../proof/Optimum.lean), [Boundary](../proof/Boundary.lean) | `Family.exact_slots`, `optimum`, `threshold` | Row budgets and exact end of linear range |
 | [Prism](../proof/Prism.lean), [Saturation](../proof/Saturation.lean) | `Prism.fits`, `price_bound` | Second universal lower bound |
+| [Review](../proof/Review.lean) | `Review.worked` | A concrete valid 25-job input, two repairs and two impossible budgets |
+| [Readings](../proof/Readings.lean) | `Readings.joint`, `Readings.unrestricted` | Simultaneous type and cell thresholds, with and without the shared directory |
 | [Routing](../proof/Routing.lean) | `Routing.any_routing` | Matching bound under arbitrary new job-only address maps |
 | [Alias](../proof/Alias.lean) | `Spare.attainable` | Exact price with a designated set of spare addresses |
 | [Completion](../proof/Completion.lean), [Curve](../proof/Curve.lean), [Width](../proof/Width.lean) | `Upgrade.expand`, `attainable`, `fixed_width` | Matching upper bound, all even sizes, all bit widths |

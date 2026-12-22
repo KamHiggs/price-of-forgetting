@@ -85,7 +85,7 @@ def end():
         raise ValueError("page overflow")
     line(L, 742, 562, 742)
     text(L, 760, "HIGGS AI     /     REVIEW DRAFT     /     22 DEC 2026", "Helvetica", 8, muted)
-    text(562, 760, f"{page:02}   /   05", "Courier-Bold", 9, gold, "right")
+    text(562, 760, f"{page:02}   /   06", "Courier-Bold", 9, gold, "right")
     c.showPage()
 
 
@@ -153,11 +153,11 @@ para(
     12,
 )
 para(
-    "Can we expand the set of supported jobs while keeping short codes readable? We measure how many distinct old receipts must be reissued when a decoder changes. For a particular graph family, the answer is exact for every fixed bit budget."
+    "Can the same jobs support more pairings? We count old pair reports that lose at least one correct reading. A second count tracks changed ID and code combinations. For this graph family both prices are exact."
 )
 panel(
     "At three bits, the price curve bends twice.",
-    "Nine jobs require two replacements. At 25 jobs the marginal cost rises from two to four.",
+    "With fixed IDs, nine jobs affect two types. At 25 jobs the marginal cost rises from two to four.",
 )
 data = json.loads((root / "results/curve.json").read_text())
 series = next(q["items_and_recall"] for q in data["tests"] if q["rows"] == 8)
@@ -205,7 +205,7 @@ para(
     muted,
 )
 para(
-    "<b>Scope.</b> Synthetic handoffs, stable job IDs and no version side channel. The Lean proof concerns the mathematics. The planner and interface have separate software tests. Priority and field performance remain open.",
+    "<b>Scope.</b> Synthetic handoffs with no version tag. Page 5 allows extra IDs. The Lean proof concerns the mathematics. The planner and interface have separate software tests. Priority and field performance remain open.",
     10.4,
     14,
     0,
@@ -229,7 +229,7 @@ para(
     "The old table <i>T</i> has four rows. Each old pair therefore uses every row exactly once. Given a new table <i>U</i>, charge one unit for each old pair and old row on which either endpoint changes. Count a pair once if both change. This counts exactly the old types with a possible future disagreement. Rows keep their numeric identities."
 )
 para(
-    "<b>Example.</b> Job 6, code 2 originally means a reserve check exists. Reinterpreting that code under the cheapest eight-row decoder in our sample loses that fact. Reissuing the affected type at code 4 restores it.",
+    "<b>Example.</b> Job 6, code 2 originally means a reserve check exists. Reinterpreting that code under the cheapest eight-row decoder in our sample loses that fact. Reissuing both affected types at code 4 restores it.",
     10.4,
     13.5,
     12,
@@ -310,7 +310,36 @@ para(
 trail("Lean    Upgrade.minimum_recall    Family.domination    Family.exact_slots")
 end()
 
-start("05    /    Checks, limits and references", "What would change the decision?")
+start("05    /    Addresses and identity", "Two prices, one repair")
+para(
+    "The nine-job example breaks two old report types. One pairs job 6 with job 0, the other with job 1. Both used code 2. For jobs 0 and 1 the readings at code 2 stay correct. If the receiver already chose a job, only the key (6, 2) changes. A key can have any number of copies."
+)
+head("Theorem 2   /   Allowing extra addresses")
+para(
+    "Keep the graph, capacity condition and even row count of Theorem 1. Allow <i>p</i> spare addresses, from zero through <i>k</i> - 1. The address desk can distinguish new issues and must assign each job one address for all its new reports, independent of its partner, status and code. Old issues still use their original IDs. The receiver gets no separate version tag."
+)
+panel(
+    "Affected types = P(k - p, m). Minimum changed keys = P(k - p, m) / 2.",
+    "One plan attains both minima. A shared directory identifies the job for either generation.",
+)
+head("Why changing every address cannot do better")
+para(
+    "Two different jobs must receive distinct new addresses to represent unequal statuses. Thus at most <i>p</i> old leaf addresses can fall out of use. Every active pair still needs coverage. In each counting argument on page 3, allow up to <i>p</i> inactive leaves in addition to the capacity bound. This gives the lower bound with <i>k</i> replaced by <i>k</i> - <i>p</i>."
+)
+para(
+    "For the key bound, restore the old anchor bits only for counting. The active leaf pairs still have coverage. The same bounds apply, and now each changed leaf key affects exactly two types, one per anchor. Restoring anchors cannot increase the count of changed keys. This argument permits arbitrary job-only address maps."
+)
+para(
+    "For attainment, repair the retained leaves as on page 4. Extend the family of columns to all jobs, placing the extra columns at spare addresses. Preserve the old readings of the moved leaves and both anchors. Map each alias back to its job. The two-per-key count now holds in the actual plan."
+)
+head("A 25-job decision")
+para(
+    "With eight codes, fixed addresses cost 36 of 188 types and 18 of 100 keys. Using the seven spare addresses in the same five-bit field lowers those numbers to 20 and 10. Sending a new report to an old address by mistake can silently change the answer. When a reliable version tag is available, keeping both decoders can avoid all changed readings."
+)
+trail("Lean    Readings.unrestricted    Readings.joint    Readings.old_failure    Review.worked")
+end()
+
+start("06    /    Checks, limits and references", "What would change the decision?")
 para(
     "For nine total jobs, the original four codes support 15 pairs and 60 receipt types. A complete replacement must support 36 pairs. A separate proof covers seven codes, which falls outside the even-row theorem."
 )

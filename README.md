@@ -1,46 +1,61 @@
 # The Price of Forgetting
 
-**How many old receipt types must change when two agents must support more job pairs within a fixed code budget?**
+[![Verify Lean and examples](https://github.com/KamHiggs/price-of-forgetting/actions/workflows/verify.yml/badge.svg?branch=main)](https://github.com/KamHiggs/price-of-forgetting/actions/workflows/verify.yml)
 
-Suppose an old receipt says *job 6, code 2*. A new decoder agrees with the old one that a release is ready. Then two supporting reports are withdrawn. The old system can still point to a reserve check. The new one says to stop and inspect. The message never changed. Its meaning did.
+**How many old handoffs break when two systems expand what they can say with the same short codes?**
 
-This repository gives an exact answer for one family of binary handoffs. It includes a Lean 4 proof, an offline planner, independent small searches and a five-page [research note](docs/research-note.pdf). **Research draft.** Priority, external review and field performance remain open.
+*Kamden Higgs · Higgs AI Research · Research draft · Lean 4.24.0*
 
-[![Offline experiment after both reports are withdrawn. The correct record says Ready while the new decoder says Hold.](docs/receipt.png)](lab.html)
+[Download the offline lab](https://github.com/KamHiggs/price-of-forgetting/releases/download/v0.1.0/lab.html) · [Read the paper](docs/research-note.pdf) · [Audit the theorem](proof/Review.lean) · [Reproduce](docs/REPRODUCE.md)
 
-**Try it.** Download [lab.html](lab.html) and open it in a browser. Withdraw both reports, reissue the receipt, then protect job 6 in the planner. All examples are fictional. The file works offline without an account, an API or a model.
+A release is marked ready. Someone withdraws the primary report, then the backup. The old decoder still sees a reserve check. The new one says to hold the job. Both received the same **job 6, code 2**. Which meaning was lost?
 
-## One exact result
+[![The same ID and code yield Ready and Hold after both reports are withdrawn.](docs/receipt.png)](https://github.com/KamHiggs/price-of-forgetting/releases/download/v0.1.0/lab.html)
 
-Two central jobs can each be paired with any other job. The two can also be paired with each other. The original decoder has four codes. We upgrade it to handle **every pair**, keep the same job IDs, and give the receiver no indication of when a receipt was issued.
+Open [lab.html](lab.html) locally and withdraw both reports. Reissue the receipt, protect job 6 in the planner, then try the two sliders in section 05. The lab runs offline, with no account or model.
 
-With nine jobs, 15 original pairs and four status assignments per pair, there are 60 old receipt types. The following minima allow the new decoder to change any entries, including those of the central jobs.
+## What seven spare addresses buy
 
-| Available codes after upgrade | Bits per code | Minimum types to replace | Types that can stay |
-| ---: | ---: | ---: | ---: |
-| 9 | 4 | 0 | 60 |
-| 8 | 3 | 2 | 58 |
-| 7 | 3 | 8 | 52 |
-| 6 | 3 | 12 | 48 |
-| 5 | 3 | Impossible | — |
+Start with the smallest possible codebook, **four codes**. A sender reports two yes/no statuses for an allowed job pair. Originally every pair involves at least one of two central jobs. The receiver selects one job. The sender must choose a code that works for either choice. Now allow every pair and eight codes. There is no version tag.
 
-A **type** is an original pair and its two binary status values. It may have thousands of copies. Every affected copy must be reliably replaced or excluded. If a copy can survive, keep the old meanings or carry a trustworthy version. The simulator does not retire anything.
+With 25 jobs, the existing five-bit address field can hold 32 IDs. What if we use the seven spare IDs for new records of selected jobs?
 
-**Try the cheap escape first.** In this example, a desk that knows the generation can issue a spare ID for new records of job 8. The address still fits in four bits, the code fits in three, and all 60 original types survive. We tested that alternative. It relaxes the stable-ID constraint. [See the controls.](docs/RESULTS.md)
+| Optimal plan | Old report types affected, out of 188 | Old ID-and-code readings changed, out of 100 |
+| --- | ---: | ---: |
+| Keep each address fixed | 36 | 18 |
+| Use seven additional addresses | 20 | 10 |
 
-There is a general [spare-ID theorem](proof/Alias.lean) too. At 25 jobs, adding seven IDs reduces the minimum from 36 to 20 of 188 types. The address still fits in five bits. Try both sliders in section 05 of the lab.
+[Lean checks both minima together](proof/Review.lean). Even if every job can move for new issues, [no job-only address map can beat the second row](proof/Readings.lean). A simple plan reaches it while preserving job identity via a shared directory. The address field stays at five bits and the **upgraded** code field stays at three in both plans.
 
-## The general theorem
+The issuer must reliably distinguish new issues. A new report sent to an old address can silently give the wrong answer. If a trustworthy version field already exists, keeping two decoders can preserve every old reading. This study counts changes to meanings. It does not measure copies, dollars, traffic or migration work.
 
-Let $k$ be the number of jobs other than the two central ones. For an even final codebook size $N=4+2m$ with $m\geq 1$, put $B=\binom{2m}{m}$ and $D=\binom{2m}{m-1}$. An upgrade is possible exactly when $k+2\leq\binom{N-1}{N/2-1}$. When possible, the minimum number of old types that must change is
+## Two different things can break
 
-$$P(k,m)=\max\{0,\;2(k-B),\;4(k-B-2D)\}.$$
+In the nine-job [worked example](docs/RESULTS.md#one-cell-two-reports), two different upstream reports use code 2.
 
-Every full fixed-width binary field gives an even number of codes for positive bit widths. [The Lean theorem](proof/Width.lean) includes the small budgets too. For three bits, the marginal price rises from zero to two types, then to four. At 36 total jobs the upgrade becomes impossible.
+| Original pair | Reserve bits | Job selected by the receiver | After both withdrawals |
+| --- | --- | --- | --- |
+| Jobs 0 and 6 | 1, 1 | 0 | Still ready |
+| Jobs 1 and 6 | 0, 1 | 1 | Still on hold |
+| Either pair above | As above | 6 | Ready becomes hold |
 
-If the issuer can assign one extra address to each of $p$ designated noncentral jobs on new receipts, the minimum falls to $P(k-p,m)$. The capacity test still counts every job. For $0\le p\le k-1$, even [remapping every job](proof/Routing.lean) into the same $k+2+p$ addresses cannot beat this plan. The new address must depend only on the selected job. The issuing desk must reliably distinguish new records. Old receipts keep their literal addresses.
+Both **report types** need a new code if either job can still be selected. Only **one stored reading** changes if the job was fixed when the receipt was stored. It is the key `(6, 2)`. Code 4 restores both reports in this plan. Every outstanding copy that could use the broken reading needs a remedy. The number of copies is unknown.
 
-The classical capacity is known. Our candidate contribution is the **exact cost of changing the meanings of existing edge-row pairs** as a four-row binary book graph grows to a complete graph. [Mathematics](docs/THEORY.md) · [Prior work and scope](docs/RELATED.md) · [Evidence](docs/RESULTS.md)
+## The mathematical claim
+
+The old graph consists of triangles sharing one edge. It has two adjacent central jobs and $k\geq 1$ other jobs, each connected to both. The target is the complete graph on the same jobs. Every pair must support all four status assignments. The four old rows are an essential assumption.
+
+For an even final row count $N=4+2m$ with $m\geq 1$, let $B=\binom{2m}{m}$ and $D=\binom{2m}{m-1}$. A plan exists exactly when $k+2\leq\binom{N-1}{N/2-1}$. The minimum number of affected pair-row types with stable IDs is
+
+$$
+P(k,m)=\max\{0,\;2(k-B),\;4(k-B-2D)\}.
+$$
+
+Given $0\leq p\leq k-1$ extra addresses for new job-only assignments, the minimum becomes $P(k-p,m)$. The minimum number of changed old decoder cells is exactly half that value. **One plan attains both.** Capacity still counts all jobs. The joint theorem is [Readings.joint](proof/Readings.lean). [Width.lean](proof/Width.lean) also handles smaller fixed-width budgets for the original objective.
+
+For nine jobs the exact pair-type costs at 9, 8, 7 and 6 codes are 0, 2, 8 and 12. Five codes cannot work. Separate proofs cover the odd cases here. With eight codes and one spare ID all 60 old types can survive.
+
+The classical capacity result is known. The candidate contribution is the exact price of preserving old pair-row readings under this particular expansion. Priority is open. [Proof map](docs/THEORY.md) · [Related work](docs/RELATED.md) · [Counterexamples](docs/RESULTS.md)
 
 ## Run it
 
@@ -52,6 +67,8 @@ python3 -B quote.py 25 3             # 25 total jobs, 3 code bits, 36 of 188 typ
 python3 -B quote.py 25 3 --spares 7  # 20 of 188 with a generation-aware issuer
 python3 -B migration.py examples/inventory.json
 ```
+
+Run `python3 -B exhaust_nine.py` for the separate exhaustive construction check. It covers all 3,072 original nine-job tables and 43,008 upgrade plans. The lower bounds come from the proofs.
 
 `python3 -B verify.py --python-only` is a partial check. `lake build` checks the proof library. [Reproduction instructions](docs/REPRODUCE.md) include the exact commands to check a quote or a different inventory.
 
@@ -65,4 +82,4 @@ python3 -B migration.py examples/inventory.json
 
 This work does not establish better LLM memory, real savings, production safety, or an advantage over explicit versioning. [Design freeze](PROTOCOL.md) and [scope changes](docs/RESULTS.md#experiment-history) distinguish the original questions from later proofs.
 
-**Research direction** · Kamden Higgs, Higgs AI. Codex developed the code, formalization and manuscript with AI design critiques from Claude Code, Gemini and Solara (ChatGPT). These consultations were not independent peer review.
+**Research lead** · Kamden Higgs, Higgs AI. Kamden set the question and directed the investigation. Codex developed the software, proofs and manuscript. Claude Code, Gemini and ChatGPT (Solara) helped challenge the design and interpretation. No independent peer review has taken place.

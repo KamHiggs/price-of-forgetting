@@ -140,13 +140,13 @@ select{background:#211609;padding:10px 15px;appearance:auto}
 <section class="split">
 <div>
 <span class="over">02 &nbsp; / &nbsp; The cost of changing a meaning</span>
-<h2>How many old receipts<br> <em>must change?</em></h2>
-<p>We started with nine jobs and 15 allowed pairs. The new system must handle all 36 pairs. Each old pair had four possible reports, giving us 60 types of receipt.</p>
+<h2>What actually<br> <em>changes?</em></h2>
+<p>We started with nine jobs and 15 allowed pairs. The new system must handle all 36 pairs. Each old pair had four possible reports. That gives us 60 report types. The receiver sees only one ID and one of four old codes. That gives us 36 possible readings.</p>
 <p class="smallNote">Choose how many different codes the new system may use.</p>
 <div class="buttons" id="choose" role="group" aria-label="Number of codes"></div>
-<div aria-live="polite"><div class="figure"><div><span class="amount" id="reissue"></span><span class="small">Types to replace</span></div><div><span class="amount" id="keep"></span><span class="small">Types kept</span></div><div><span class="amount" id="bits"></span><span class="small">Code bits</span></div></div>
+<div aria-live="polite"><div class="figure"><div><span class="amount" id="reissue"></span><span class="small">Types affected</span></div><div><span class="amount" id="keep"></span><span class="small">Types kept</span></div><div><span class="amount" id="bits"></span><span class="small">Code bits</span></div></div>
 <p id="trade"></p></div>
-<details><summary>What the proof assumes</summary><p>The receiver knows the selected job ID and one code, with no version clue. The sender sees a pair and two yes/no reserve checks. It must choose the code before knowing which job the receiver will check. Every combination has to work. The four ID bits and shared decoder cost extra.</p><p>One type can represent many issued copies. A safe replacement requires retiring or replacing every old copy of an affected type. If the generation can be identified reliably, separate versioned decoders may be easier.</p></details>
+<details><summary>What the proof assumes</summary><p>The receiver knows the selected job ID and one code, with no version clue. The sender sees a pair and two yes/no reserve checks. It must choose the code before knowing which job the receiver will check. Every combination has to work. The four ID bits and shared decoder cost extra.</p><p>A report can still be used for either job until someone selects one. After selection, only copies that could use a broken reading need repair. Copy counts are unknown. If the generation can be identified reliably, separate versioned decoders may be easier.</p></details>
 </div>
 <div class="box"><div class="top"><span class="over">The decoder</span><span class="small">Columns · job IDs</span></div>
 <div id="grid" class="grid" role="table" aria-label="Decoder bits by code and job"></div>
@@ -163,7 +163,7 @@ select{background:#211609;padding:10px 15px;appearance:auto}
 <div class="protect" id="locks" role="group" aria-label="Jobs to protect"></div>
 <div aria-live="polite"><div class="price"><span class="small" id="summary"></span><strong class="amount" id="cost"></strong></div>
 <p id="plan"></p></div>
-<p class="smallNote">The input already protects one receipt on jobs 0 and 3. The default plan is independently certified in Lean. Other selections use the same table of alternatives.</p></div>
+<p class="smallNote">The inventory protects one report type on jobs 0 and 3. The default plan is independently certified in Lean. Other selections use the same table of alternatives.</p></div>
 </section>
 <section class="split">
 <div><span class="over">04 &nbsp; / &nbsp; Growing the network</span>
@@ -180,7 +180,7 @@ select{background:#211609;padding:10px 15px;appearance:auto}
 <p class="smallNote">Up to eight jobs, every old receipt can survive. From nine through 24, each additional job costs two replacements. From 25 through 35, the next job costs four. At 36, eight codes can’t cover all possible reports.</p>
 <details><summary>Why the jump?</summary><p>Six jobs can keep all four of their old entries alongside the two central jobs. Then each of the four old code positions has space for four more jobs that change just one entry. Once those 16 slots fill, even the best plan pays for two changed entries per additional job.</p><p>Lean checks the rule for all even table sizes from six onward. This chart shows only the eight-code case.</p></details>
 <p class="smallNote">Now give the issuer another option. Keep old IDs readable and assign spare IDs to new records for selected jobs. Try nine jobs and one spare. Then try 25 jobs and move from seven to eight spares. Watch the address width.</p>
-<details><summary>How could we avoid a recall?</summary><p>In the nine-job example, four address bits allow 16 IDs. We tried giving new receipts for job 8 a spare ID, 9. Every old receipt survived, and the short code still fit in three bits. The sender now needs to know which ID to issue. This changes the rules of the experiment. Even remapping all jobs cannot lower the cost further if each new ID is determined by the job alone.</p></details>
+<details><summary>How could we avoid a recall?</summary><p>In the nine-job example, four address bits allow 16 IDs. We tried giving new receipts for job 8 a spare ID, 9. Every old receipt survived, and the short code still fit in three bits. The sender now needs to know which ID to issue. A directory tells the receiver that both addresses mean job 8. Now imagine a new report about jobs 0 and 8. In our example, code 0 at address 9 says job 8 has a reserve. Accidentally use address 8 and the same code says it has none. The issuer must get the address right.</p></details>
 </div>
 <div class="box">
 <div class="top"><label for="jobs" class="over">Original jobs</label><strong id="itemCount" class="amount"></strong></div>
@@ -195,6 +195,7 @@ select{background:#211609;padding:10px 15px;appearance:auto}
 <div class="top"><label class="over" for="spares">Extra IDs for new receipts</label><strong id="spareCount" class="mono"></strong></div>
 <input id="spares" type="range" min="0" max="22" value="1">
 <p aria-live="polite"><b id="saved"></b> <span id="widthnote"></span></p>
+<p id="readCount" class="smallNote" aria-live="polite"></p>
 <p class="smallNote">Gold marks the original cost. When extra IDs help, a green square shows the lower cost. Only an issuer that can tell old records from new ones may use this shortcut.</p>
 </div>
 </div>
@@ -228,7 +229,7 @@ function paint(){
  "The primary report is active. The new decoder agrees with the old record. Withdraw that report and see what remains.",
  "Both still agree. The backup report is holding the decision together. What happens if it’s withdrawn too?",
  "Now they disagree. Code 2 used to mean this job had a reserve check. The new table says it doesn’t. Nothing in the receipt tells us its age.",
- "Code 4 preserves the reserve check for this old report. Both readings agree again. Every affected copy needs that same care."][step];
+ "Code 4 preserves the reserve check for this old report. Both readings agree again. Jobs 0 and 1 still read correctly at code 2."][step];
  $("next").textContent=["Withdraw primary","Withdraw backup","Reissue receipt","Replay"][step];
 }
 $("next").onclick=()=>{step=(step+1)%4;paint()};
@@ -242,8 +243,8 @@ function show(n){
  $("bits").textContent=tbl.status_bits;
  $("trade").textContent=({
   9:"All 60 types stay valid. A ninth code takes the fixed-width field from three bits to four.",
-  8:"Replacing just two types gets us down to three bits. Replacing one can never be enough.",
-  7:"The decoder saves one more row, but the field still needs three bits. Eight receipt types must be replaced.",
+  8:"Jobs 0 and 6 share code 2. Jobs 1 and 6 do too. Only job 6 changes at that code. Two report types break, but just one ID-and-code reading changes.",
+  7:"The decoder saves one more row, but the field still needs three bits. Eight report types are affected.",
   6:"Six codes is the smallest possible table. Twelve types must be replaced. Five codes cannot cover the new pairs."
  })[n];
  const grid=$("grid");grid.replaceChildren();
@@ -282,7 +283,7 @@ function price(){
  }
  const x=options[0];
  $("cost").textContent=x.cost+" units";
- $("plan").textContent="Change job "+x.leaf+" at code "+x.word+". Replace the old receipt for pair 0–"+x.leaf+" with code "+x.targets[0]+", and the one for 1–"+x.leaf+" with code "+x.targets[1]+". Cost is "+x.price.join(" + ")+".";
+ $("plan").textContent="Change job "+x.leaf+" at code "+x.word+". Reissue the report for pair 0–"+x.leaf+" with code "+x.targets[0]+", and the one for 1–"+x.leaf+" with code "+x.targets[1]+". Cost is "+x.price.join(" + ")+".";
 }
 for(let i=2;i<=8;i++){
  const b=add($("locks"),"button","",i);b.setAttribute("aria-label","Protect job "+i);b.onclick=()=>{if(blocked.has(i))blocked.delete(i);else blocked.add(i);price()};
@@ -326,11 +327,12 @@ function graph(){
    $("altpoint").setAttribute("x",x-5.5); $("altpoint").setAttribute("y",low-5.5);
  }
  $("spareCount").textContent=p;
+ $("readCount").textContent="Of "+4*n+" old ID-and-code readings, "+y/2+" change with fixed IDs and "+after/2+" change with this choice. A reading may be stored many times.";
  $("saved").textContent=after+" to replace. "+delta+" saved.";
  const bits=Math.ceil(Math.log2(n)),w=Math.ceil(Math.log2(n+p));
  $("widthnote").textContent=w===bits?"The address still fits in "+bits+" bits.":"The address grows from "+bits+" to "+w+" bits.";
  $("point").setAttribute("cx",x);$("point").setAttribute("cy",h);$("guide").setAttribute("d","M35 "+h+"H"+x+"V188");
- $("costnote").textContent=y+" of "+(4*(2*n-3))+" old types must be replaced. "+(n<=8?"All old meanings can survive.":"That’s "+(y-lab.curve[n-1])+" more than the "+(n-1)+"-job case.");
+ $("costnote").textContent=y+" of "+(4*(2*n-3))+" old report types are affected. "+(n<=8?"All old meanings can survive.":"That’s "+(y-lab.curve[n-1])+" more than the "+(n-1)+"-job case.");
 }
 $("spares").oninput=$("jobs").oninput=graph;graph();
 </script></body></html>

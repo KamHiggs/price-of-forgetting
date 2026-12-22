@@ -133,6 +133,23 @@ def spare_repair(old, rows, spares):
     return table, list(range(cut)) + list(range(n, n + spares))
 
 
+def identity_directory(addresses):
+    """Both literal old addresses and new aliases must recover one job."""
+    n = len(addresses)
+    reverse = dict(enumerate(range(n)))
+    for job, address in enumerate(addresses):
+        if type(address) is not int or address < 0 or reverse.setdefault(address, job) != job:
+            raise ValueError("physical address has ambiguous identity")
+    return reverse
+
+
+def changed_readings(old, table):
+    """Return old physical keys with altered reserve bits. Tables must be validated."""
+    return [
+        (i, code) for code, row in enumerate(old) for i, v in enumerate(row) if v != table[code][i]
+    ]
+
+
 def run():
     import random
 

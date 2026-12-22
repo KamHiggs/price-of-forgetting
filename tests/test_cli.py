@@ -27,6 +27,7 @@ class Interfaces(unittest.TestCase):
             args = ("quote.py", str(n), "3", "--spares", str(p))
             data = json.loads(self.invoke(*args))
             self.assertEqual((data["minimum_types"], data["address_bits"]), (val, width))
+            self.assertEqual(data["minimum_changed_readings"], None if val is None else val // 2)
             self.assertTrue(data["requires_generation_aware_issuer"])
             self.assertIn("theorem with_spares", self.invoke(*args, "--lean"))
         for p in ("-1", "23"):

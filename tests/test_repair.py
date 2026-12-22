@@ -176,11 +176,47 @@ class Curve(TestCase):
                 )
                 lost = R.recalls(old, table, R.edges(n, 2))
                 self.assertEqual(len(lost), curve.minimum(n - spares, 8))
+                self.assertEqual(2 * len(curve.changed_readings(old, table)), len(lost))
+                directory = curve.identity_directory(addresses)
+                self.assertTrue(
+                    all(directory[i] == directory[addr] == i for i, addr in enumerate(addresses))
+                )
                 self.assertEqual(old, frozen)
         self.assertIsNone(curve.spare_repair(stress.varied(36, rng), 8, 33))
         for p in (True, -1, 33):
             with self.assertRaises(ValueError):
                 curve.spare_repair(old, 8, p)
+
+    def test_new_issue_at_parked_address(self):
+        import curve
+
+        old = sample()["old"]
+        table, ids = curve.spare_repair(old, 8, 1)
+        reverse = curve.identity_directory(ids)
+        self.assertEqual((ids[8], reverse[9], reverse[8]), (9, 8, 8))
+        new_code = R.encode(table, (ids[0], ids[8], 0, 1))
+        self.assertEqual(new_code, 0)
+        self.assertEqual((table[new_code][9], table[new_code][8]), (1, 0))
+        self.assertEqual(curve.changed_readings(old, table), [])
+        with self.assertRaises(ValueError):
+            curve.identity_directory([1, 0, 2])
+        with self.assertRaises(ValueError):
+            curve.identity_directory([0, 3, 3])
+
+    def test_report_types_and_selected_readings(self):
+        import curve
+
+        cfg = sample()
+        table = M.solve(cfg)["rows"]
+        self.assertEqual(curve.changed_readings(cfg["old"], table), [(6, 2)])
+        self.assertEqual(
+            [z["receipt"] for z in R.recalls(cfg["old"], table, M.OLD)],
+            [(0, 6, 1, 1), (1, 6, 0, 1)],
+        )
+        for i in (0, 1):
+            self.assertEqual(table[2][i], cfg["old"][2][i])
+            self.assertEqual(table[4][i], cfg["old"][2][i])
+        self.assertEqual((table[2][6], table[4][6]), (0, 1))
 
     def test_complete_budget(self):
         import curve

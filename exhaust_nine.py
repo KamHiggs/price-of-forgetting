@@ -36,6 +36,11 @@ for spine in it.permutations(sorted(pairs)):
                     for j in range(i + 1, 9)
                 )
                 assert actual == required, (old, r, p, actual)
+                changed = [(i, s) for i in range(9) for s in range(4) if table[s][i] != old[s][i]]
+                assert 2 * len(changed) == required
+                assert set(changed) == set(curve.changed_readings(old, table))
+                directory = curve.identity_directory(ids)
+                assert all(directory[i] == directory[ids[i]] == i for i in range(9))
                 cols = list(zip(*table))
                 for x, y in it.combinations(ids, 2):
                     assert set(zip(cols[x], cols[y])) == pairs, (old, r, p, x, y)
@@ -48,6 +53,7 @@ print(
             upgrades=tested,
             all_pair_checks=tested * 36,
             original_type_checks=tested * 60,
+            original_reading_checks=tested * 36,
             charges_by_spare_count_0_to_6=bills,
         )
     )

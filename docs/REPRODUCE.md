@@ -10,15 +10,20 @@ Install the [pinned Lean 4.24.0 toolchain](https://github.com/leanprover/lean4/r
 python3 -B verify.py
 ```
 
-The verifier checks the protocol files against recorded hashes, runs 22 test methods and regenerates the four JSON result files, examples, offline HTML and example Lean instance. It compiles all 21 Lean sources into a fresh temporary directory in dependency order. It does not use previous proof artifacts. It requests axiom reports for every named theorem in these sources, checks the allowed set, checks additional generated cases and requires five invalid proposals to fail on the designated lines. A successful run ends with `PASS (full)`.
+The verifier checks the protocol files against recorded hashes, runs 24 test methods and regenerates the four JSON result files, examples, offline HTML and example Lean instance. It compiles all 23 Lean sources into a fresh temporary directory in dependency order. It does not use previous proof artifacts. It requests axiom reports for every named theorem in these sources, checks the allowed set, checks additional generated cases and requires six invalid proposals to fail on the designated lines. A successful run ends with `PASS (full)`.
 
 ```sh
 python3 -B verify.py --python-only
 python3 -B verify.py --lean-only
 lake build
+lake env lean proof/Review.lean
 ```
 
 The first two commands declare partial checks. Lake builds the library and does not run the Python checks or challenge certificates. The library entry point is [PriceOfForgetting.lean](../proof/PriceOfForgetting.lean). The audit permits Lean's usual `propext`, `Quot.sound` and `Classical.choice`. Proofs include kernel-evaluated finite checks. No user axiom, proof hole, `native_decide` or remote service is used.
+
+[Review.lean](../proof/Review.lean) prints the definitions and both sets of theorem signatures. It constructs valid inputs and checks that budgets (36, 18) and (20, 10) suffice in the two 25-job settings. With seven spares, (19, 10) and (20, 9) fail. The generated `quote.py --lean` certificates below check report-type budgets only. Readings are covered by the separate joint theorem. Run `python3 -B exhaust_nine.py` to check the constructor and identity directory on all 3,072 nine-job starting tables.
+
+The [public workflow](../.github/workflows/verify.yml) fetches the pushed main commit, checks the pinned Linux Lean distribution against its SHA-256 digest and runs these checks on Ubuntu. The browser and PDF checks remain separate.
 
 ## Verify your own bit budget
 

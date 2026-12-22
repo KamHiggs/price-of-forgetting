@@ -66,6 +66,7 @@ const url = pathToFileURL(resolve(__dirname,'../lab.html')).href;
     await page.locator('#jobs').fill(String(n));
     await page.locator('#spares').fill(String(p));
     assert.equal(await get('#saved'),bill+" to replace. "+saved+" saved.");
+    assert.equal(await get('#readCount'),"Of "+4*n+" old ID-and-code readings, "+(bill+saved)/2+" change with fixed IDs and "+bill/2+" change with this choice. A reading may be stored many times.");
     assert.ok((await get('#widthnote')).endsWith(bits+" bits."));
     await fit();
     if(p===7) {await page.locator('#chart').evaluate(el=>el.scrollIntoView({block:'center'}));await shot('savings')}
