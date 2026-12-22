@@ -89,6 +89,8 @@ The theorem checks the formal statement with its hypotheses. Reproducibility che
 
 ## Graph extension
 
+To regenerate the [graph paper](graph-note.pdf) separately, use `python3 paper/graphs.py path/to/note.pdf` with ReportLab 4.4.10. The PDF renderer reads the stored tables. The core checks need no external Python packages.
+
 ```sh
 python3 -B twins.py
 python3 -B graph_checks.py

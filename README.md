@@ -6,7 +6,7 @@
 
 Kamden Higgs · Higgs AI Research · [v0.2.0 research prerelease](https://github.com/KamHiggs/price-of-forgetting/releases/tag/v0.2.0) · Lean 4.24.0
 
-[Read the proof by hand](docs/GRAPH.md) · [Find each theorem](docs/BLUEPRINT.md) · [Inspect Lean output](docs/GRAPH_AUDIT.txt) · [Reproduce](docs/REPRODUCE.md) · [Try the original offline lab](https://github.com/KamHiggs/price-of-forgetting/releases/download/v0.1.0/lab.html)
+[Three-page paper](docs/graph-note.pdf) · [Proof by hand](docs/GRAPH.md) · [Find each theorem](docs/BLUEPRINT.md) · [Inspect Lean output](docs/GRAPH_AUDIT.txt) · [Reproduce](docs/REPRODUCE.md) · [Try the original offline lab](https://github.com/KamHiggs/price-of-forgetting/releases/download/v0.1.0/lab.html)
 
 An old system has **four numeric codes**. A sender must encode two yes/no answers so that a receiver can read either one. Two central jobs pair with one another and with each of 20 ordinary jobs. We keep those pairings and add 140 pairings among the ordinary jobs. IDs stay fixed. There is no version field.
 

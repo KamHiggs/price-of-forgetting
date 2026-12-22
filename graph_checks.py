@@ -55,7 +55,7 @@ def old_graph_changes():
 
 def one_missing_pair():
     # At eight codes the six weight-two tails are all the available colors.
-    tails = [f"{i:04b}" for i in range(16) if i.bit_count() == 2]
+    tails = [f"{i:04b}" for i in range(16) if bin(i).count("1") == 2]
     new = ["00110011", "01010011"] + ["0110" + s for s in tails + tails[:1]]
     old = [col[:4] for col in new]
     missing = [e for e in combinations(range(9), 2) if not covers(new[e[0]], new[e[1]])]
