@@ -1,0 +1,45 @@
+The Price of Forgetting | v0.2.0
+Copyright (c) 2026 Higgs AI LLC
+
+This notice covers the original work in the v0.2.0 release at
+https://github.com/KamHiggs/price-of-forgetting/releases/tag/v0.2.0
+Commit 186fa583380d7a593acc4881ee777c4a805436e5
+
+The two licenses cover different parts of this release.
+
+Research notes, documentation, figures and data
+----------------------------------------------
+Creative Commons Attribution 4.0 International (CC BY 4.0)
+https://creativecommons.org/licenses/by/4.0/
+https://creativecommons.org/licenses/by/4.0/legalcode
+
+This includes graph-note.pdf and twins.json, as well as the research
+text, graphics and datasets inside the archive. Suggested credit:
+Kamden Higgs, Higgs AI LLC, The Price of Forgetting, v0.2.0 (2026).
+Please retain attribution and license information, link to the source
+and identify changes.
+
+Software and formal proofs
+--------------------------
+The following license covers code, Lean proof sources, scripts, tests,
+configuration and executable interfaces. External tools and libraries
+retain their own licenses.
+
+MIT License
+
+Copyright (c) 2026 Higgs AI LLC
+
+Permission is hereby granted, free of charge, to any person obtaining a copy of this software and
+associated documentation files (the "Software"), to deal in the Software without restriction, including
+without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the
+following conditions:
+
+The above copyright notice and this permission notice shall be included in all copies or substantial
+portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT
+LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO
+EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER
+IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE
+USE OR OTHER DEALINGS IN THE SOFTWARE.

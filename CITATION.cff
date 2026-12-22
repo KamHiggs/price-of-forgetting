@@ -5,7 +5,9 @@ type: software
 authors:
   - family-names: Higgs
     given-names: Kamden
-    affiliation: Higgs AI
+    affiliation: Higgs AI LLC
+    orcid: "https://orcid.org/0009-0008-4644-6274"
+doi: "10.5281/zenodo.25538947"
 version: 0.2.0
 date-released: 2026-12-22
 repository-code: "https://github.com/KamHiggs/price-of-forgetting"
