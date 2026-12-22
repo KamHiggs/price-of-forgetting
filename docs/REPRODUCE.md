@@ -1,0 +1,81 @@
+# Reproduce the results
+
+Run commands at the repository root. The release was checked on Apple silicon using Python 3.13.9, with a separate Python-only run on the system Python 3.9.6. Core experiments and numeric quotes use the standard library. Use a UTF-8 locale. There is no model, provider account, Mathlib, solver service or data download.
+
+## Main check
+
+Install the [pinned Lean 4.24.0 toolchain](https://github.com/leanprover/lean4/releases/tag/v4.24.0) separately if needed. Verify that `lean --version` reports 4.24.0 **before** disconnecting. Toolchain managers such as Elan may download a missing version automatically. A standalone binary directory on PATH also works.
+
+```sh
+python3 -B verify.py
+```
+
+The verifier checks the protocol files against recorded hashes, runs 22 test methods and regenerates the four JSON result files, examples, offline HTML and example Lean instance. It compiles all 21 Lean sources into a fresh temporary directory in dependency order. It does not use previous proof artifacts. It requests axiom reports for every named theorem in these sources, checks the allowed set, checks additional generated cases and requires five invalid proposals to fail on the designated lines. A successful run ends with `PASS (full)`.
+
+```sh
+python3 -B verify.py --python-only
+python3 -B verify.py --lean-only
+lake build
+```
+
+The first two commands declare partial checks. Lake builds the library and does not run the Python checks or challenge certificates. The library entry point is [PriceOfForgetting.lean](../proof/PriceOfForgetting.lean). The audit permits Lean's usual `propext`, `Quot.sound` and `Classical.choice`. Proofs include kernel-evaluated finite checks. No user axiom, proof hole, `native_decide` or remote service is used.
+
+## Verify your own bit budget
+
+```sh
+python3 -B quote.py 25 3
+python3 -B quote.py 25 3 --lean > Quote.lean
+lake build
+lake env lean Quote.lean
+```
+
+The first number is the total job count including the two anchors. The second is the number of bits in the code field. For this example there are 188 old types, of which at least 36 must be replaced. The generated statement proves that 36 is sufficient and 35 is impossible for **any** valid original table of that size. Try `36 3` to get an impossibility statement. Numeric quotes accept 0 to 64 bits, generated proof instances 0 to 4 and up to one billion items. These are implementation limits. The theorem has no such size cap.
+
+The code generator is outside the trusted proof. Read the statement, especially the job count, bit count and budget, before accepting a certificate. For a direct compiler invocation without Lake, see how [verify.py](../verify.py) stages the proof files.
+
+### Check the trade with extra addresses
+
+The optional `--spares` parameter changes the rule for new issues. The issuer must distinguish new receipts from old ones. The last named noncentral jobs receive new addresses for new issues. Every old address remains readable. After `lake build`, try these commands.
+
+```sh
+python3 -B quote.py 25 3 --spares 7
+python3 -B quote.py 25 3 --spares 7 --lean > Address.lean
+lake env lean Address.lean
+```
+
+The threshold drops from 36 to 20 and the address still fits in five bits. The generated statement covers every budget limit, every valid original table of that size and arbitrary maps from new jobs into the address pool. It certifies the optimal cost. The constructor specifically reassigns the final jobs. The generator accepts three or four code bits for this variant. The numeric command reports the theoretical minimum address width for a contiguous range without reserved IDs. To build a physical table and a list of addresses for new issues, use `curve.spare_repair(old, rows=8, spares=7)` with a valid 25-job original array.
+
+## Price a specific nine-job upgrade
+
+```sh
+python3 -B migration.py examples/inventory.json
+python3 -B certify.py examples/inventory.json > MyInstance.lean
+lake env lean MyInstance.lean
+```
+
+The input contains `old`, exactly four rows of nine binary integers, and `inventory`, an array with 60 entries. Each is `[first_id, second_id, first_status, second_status, cost]`. Use ascending IDs, status 0 or 1, a nonnegative integer cost or `null` for protection. Missing values, duplicates and unknown types are errors. Use a copy of the example and change the costs to test a new instance. The proposal lists eligible locations, replacement codes and a new encoder. Exit 2 indicates malformed CLI arguments or an infeasible protected inventory. Invalid data also causes a nonzero exit. No receipt is ever modified.
+
+The printed Lean instance includes the costs, the original table and the proposed decoder. In the row masks, item zero is the least significant bit. Check these parameters against the intended inventory. `Billing.optimal` proves coverage, the declared cost and a lower bound against every eight-row table that respects the rates. It does not check the Python CLI, the origin of inventory values or whether old copies were actually retrieved.
+
+## Find a failed handoff
+
+```sh
+python3 -B handoff.py examples/two-rolls.json
+python3 -B handoff.py examples/two-rolls.json --check examples/unsafe.json
+```
+
+The second command intentionally exits 1 and prints two feasible inputs, identical messages and the shortest distinguishing sequence. A case has a list of event names, a horizon of zero to three, and at most five observation symbols per desk. Each feasible world supplies one output per event prefix, ordered first by length, then Cartesian product in the event list's order. Include the empty trace. The witness concerns only the supplied contract.
+
+## Regenerate optional assets
+
+The checked-in [lab](../lab.html) can be opened as a file. `python3 -B build_lab.py` rebuilds it from the template, inventory and results. It has no remote assets. The optional [browser check](../tests/lab.cjs) needs Node, an existing `playwright-core` installation resolvable by Node, and a local Chrome or Chromium binary.
+
+```sh
+CHROME_BIN="/path/to/Chromium" node tests/lab.cjs
+```
+
+Set `SHOTS` to a local folder to retain browser images. Browser screenshots can vary with fonts and browser versions. The PDF generator is also optional and requires ReportLab 4.4.10. Run `python3 -B paper/render.py` in an environment where it is already installed. The verifier does not fetch or test these optional dependencies.
+
+## Verification boundaries
+
+The theorem checks the formal statement with its hypotheses. Reproducibility checks protect against accidental drift, not coordinated edits to both a claim and its tests. Have another reader compare the formal definitions and generated parameters with the intended application. Real deployments need a separate process to identify outstanding copies and enforce retirements, trusted versioning and review of business semantics.

@@ -1,0 +1,3 @@
+# Fifth exploratory extension · can wholesale remapping do better?
+
+After checking the designated-address theorem, allow the new issuer to remap every job arbitrarily into a pool of n+p physical addresses, including moving the anchors. Keep old reads literal. The new address is a function of the selected job alone. All pairs must work. Conjecture: the designated spare-ID optimum remains optimal for 0 ≤ p ≤ n−3, even among all these reassignments. The code desk has no endpoint information. A map that changes with the underlying statuses or the other endpoint carries a different signal and is outside this question.

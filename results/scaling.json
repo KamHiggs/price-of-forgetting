@@ -1,0 +1,120 @@
+{
+  "all_choices": [
+    {
+      "extra": 2,
+      "leaves": 3,
+      "changed": 1,
+      "choices": 12
+    },
+    {
+      "extra": 4,
+      "leaves": 7,
+      "changed": 1,
+      "choices": 28
+    },
+    {
+      "extra": 4,
+      "leaves": 8,
+      "changed": 2,
+      "choices": 448
+    },
+    {
+      "extra": 4,
+      "leaves": 9,
+      "changed": 3,
+      "choices": 5376
+    },
+    {
+      "extra": 4,
+      "leaves": 10,
+      "changed": 4,
+      "choices": 53760
+    }
+  ],
+  "seeded_examples": [
+    {
+      "extra": 6,
+      "leaves": 21,
+      "changed": 1,
+      "price": 223,
+      "pairs_checked": 253
+    },
+    {
+      "extra": 6,
+      "leaves": 27,
+      "changed": 7,
+      "price": 2261,
+      "pairs_checked": 406
+    },
+    {
+      "extra": 6,
+      "leaves": 35,
+      "changed": 15,
+      "price": 4586,
+      "pairs_checked": 666
+    },
+    {
+      "extra": 8,
+      "leaves": 71,
+      "changed": 1,
+      "price": 75,
+      "pairs_checked": 2628
+    },
+    {
+      "extra": 8,
+      "leaves": 98,
+      "changed": 28,
+      "price": 7813,
+      "pairs_checked": 4950
+    },
+    {
+      "extra": 8,
+      "leaves": 126,
+      "changed": 56,
+      "price": 19711,
+      "pairs_checked": 8128
+    },
+    {
+      "extra": 10,
+      "leaves": 253,
+      "changed": 1,
+      "price": 55,
+      "pairs_checked": 32385
+    },
+    {
+      "extra": 10,
+      "leaves": 357,
+      "changed": 105,
+      "price": 28042,
+      "pairs_checked": 64261
+    },
+    {
+      "extra": 10,
+      "leaves": 462,
+      "changed": 210,
+      "price": 73149,
+      "pairs_checked": 107416
+    },
+    {
+      "extra": 12,
+      "leaves": 925,
+      "changed": 1,
+      "price": 3,
+      "pairs_checked": 429201
+    },
+    {
+      "extra": 12,
+      "leaves": 1320,
+      "changed": 396,
+      "price": 106687,
+      "pairs_checked": 873181
+    },
+    {
+      "extra": 12,
+      "leaves": 1716,
+      "changed": 792,
+      "price": 275098,
+      "pairs_checked": 1474903
+    }
+  ]
+}

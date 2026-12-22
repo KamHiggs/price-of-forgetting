@@ -1,0 +1,3 @@
+# Second exploratory extension · the four separate limits
+
+The first extension treats all edited leaves as one group. A sharper conjecture suggested by the formal construction is that each of the four old rows may reuse the entire pool of low-weight tags. If the number of unchanged leaves is B, the union of those leaves and the ones changed only at a given old row has an antichain in one extra dimension. This would force a capacity of D per row and exactly characterize which d one-edit choices work up through d = 4D. In this wider range, optimize price among minimum-type repairs. Do not assume the broader global price result. Retain failures outside the band. This hypothesis was chosen after inspecting the first proof.

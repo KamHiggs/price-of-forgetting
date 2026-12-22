@@ -1,0 +1,3 @@
+# Fourth exploratory extension · how much metadata buys back how many receipts?
+
+Selected after the spare-address control and the stable-ID cost theorem. Let the address desk know the generation. Reserve one new physical address for each of p designated leaves, keep addresses of both anchors and at least one other leaf. New reports for aliased jobs use the new address. Preserve the original four bits of every parked old leaf address. Conjecture: subject to fresh capacity on all k+2 jobs, the exact minimum charge drops to P(k-p,m). Compare the physical address width and the need for a trusted issuance decision. No aliases were permitted in the original experiment.

@@ -1,0 +1,552 @@
+{
+  "alias": {
+    "new_checks": 6048,
+    "legacy_checks": 2520,
+    "code_bits": 3,
+    "address_bits": 4,
+    "addresses": 10,
+    "recalled": 0,
+    "assumption_relaxed": "Address desk knows era. New issues for job 8 use address 9."
+  },
+  "era_control": {
+    "old_bits": 2,
+    "fresh_bits": 3,
+    "tagged_common_bits": 4,
+    "checks": 8568
+  },
+  "finite": [
+    {
+      "name": "two-roll archive",
+      "feasible_pairs": 2,
+      "checks": 42,
+      "full_bits": 2,
+      "central_bits": 1,
+      "optimal_bits": 1,
+      "frontier": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "independent_bits": [
+        0,
+        0
+      ],
+      "counterexample": {
+        "feasible": [
+          [
+            "A",
+            "A+"
+          ],
+          [
+            "B",
+            "B-"
+          ]
+        ],
+        "messages": [
+          0,
+          0
+        ],
+        "trace": [
+          "withdraw-front",
+          "withdraw-back"
+        ],
+        "expected": [
+          [
+            "ready",
+            "reserve",
+            "none"
+          ],
+          [
+            "hold",
+            "none",
+            "inspect"
+          ]
+        ]
+      },
+      "full_fixture_bytes": 1230,
+      "compiled_json_bytes": 2018
+    },
+    {
+      "name": "release receipts",
+      "feasible_pairs": 6,
+      "checks": 258,
+      "full_bits": 3,
+      "central_bits": 3,
+      "optimal_bits": 3,
+      "frontier": [
+        [
+          1,
+          2
+        ]
+      ],
+      "independent_bits": [
+        1,
+        2
+      ],
+      "counterexample": null,
+      "full_fixture_bytes": 9555,
+      "compiled_json_bytes": 10475
+    },
+    {
+      "name": "depot cycle",
+      "feasible_pairs": 6,
+      "checks": 258,
+      "full_bits": 4,
+      "central_bits": 3,
+      "optimal_bits": 4,
+      "frontier": [
+        [
+          2,
+          2
+        ]
+      ],
+      "independent_bits": [
+        2,
+        2
+      ],
+      "counterexample": null,
+      "full_fixture_bytes": 7430,
+      "compiled_json_bytes": 8340
+    },
+    {
+      "name": "archive with overlap",
+      "feasible_pairs": 5,
+      "checks": 105,
+      "full_bits": 4,
+      "central_bits": 1,
+      "optimal_bits": 1,
+      "frontier": [
+        [
+          0,
+          1
+        ]
+      ],
+      "independent_bits": [
+        0,
+        1
+      ],
+      "counterexample": {
+        "feasible": [
+          [
+            "A",
+            "A+"
+          ],
+          [
+            "D",
+            "D-"
+          ]
+        ],
+        "messages": [
+          0,
+          0
+        ],
+        "trace": [
+          "withdraw-front",
+          "withdraw-back"
+        ],
+        "expected": [
+          [
+            "ready",
+            "reserve",
+            "none"
+          ],
+          [
+            "hold",
+            "none",
+            "inspect"
+          ]
+        ]
+      },
+      "full_fixture_bytes": 2915,
+      "compiled_json_bytes": 2068
+    },
+    {
+      "name": "full switches",
+      "feasible_pairs": 4,
+      "checks": 28,
+      "full_bits": 2,
+      "central_bits": 1,
+      "optimal_bits": 2,
+      "frontier": [
+        [
+          1,
+          1
+        ]
+      ],
+      "independent_bits": [
+        1,
+        1
+      ],
+      "counterexample": null,
+      "full_fixture_bytes": 782,
+      "compiled_json_bytes": 710
+    }
+  ],
+  "tables": [
+    {
+      "name": "launch",
+      "symbols": 4,
+      "status_bits": 2,
+      "id_bits": 4,
+      "packed_decoder_bits": 36,
+      "pairs": 15,
+      "answer_checks": 2520,
+      "affected_types": null,
+      "rows": [
+        "000000000",
+        "011111111",
+        "101111111",
+        "110000000"
+      ]
+    },
+    {
+      "name": "fresh",
+      "symbols": 6,
+      "status_bits": 3,
+      "id_bits": 4,
+      "packed_decoder_bits": 54,
+      "pairs": 36,
+      "answer_checks": 6048,
+      "affected_types": 47,
+      "rows": [
+        "111111111",
+        "111100000",
+        "100011100",
+        "010010011",
+        "001001010",
+        "000100101"
+      ]
+    },
+    {
+      "name": "locked",
+      "symbols": 9,
+      "status_bits": 4,
+      "id_bits": 4,
+      "packed_decoder_bits": 81,
+      "pairs": 36,
+      "answer_checks": 6048,
+      "affected_types": 0,
+      "rows": [
+        "000000000",
+        "011111111",
+        "101111111",
+        "110000000",
+        "001111000",
+        "001000111",
+        "000100100",
+        "000010010",
+        "000001001"
+      ]
+    },
+    {
+      "name": "reissue",
+      "symbols": 8,
+      "status_bits": 3,
+      "id_bits": 4,
+      "packed_decoder_bits": 72,
+      "pairs": 36,
+      "answer_checks": 6048,
+      "affected_types": 2,
+      "rows": [
+        "000000000",
+        "011111111",
+        "101111011",
+        "110000000",
+        "100001111",
+        "100110101",
+        "101010110",
+        "101101100"
+      ]
+    },
+    {
+      "name": "planned start",
+      "symbols": 5,
+      "status_bits": 3,
+      "id_bits": 4,
+      "packed_decoder_bits": 45,
+      "pairs": 15,
+      "answer_checks": 2520,
+      "affected_types": null,
+      "rows": [
+        "111101101",
+        "100010010",
+        "010010010",
+        "001001001",
+        "000100100"
+      ]
+    },
+    {
+      "name": "planned end",
+      "symbols": 8,
+      "status_bits": 3,
+      "id_bits": 4,
+      "packed_decoder_bits": 72,
+      "pairs": 36,
+      "answer_checks": 6048,
+      "affected_types": null,
+      "rows": [
+        "111101101",
+        "100010010",
+        "010010010",
+        "001001001",
+        "000100100",
+        "000001111",
+        "001110001",
+        "001111110"
+      ]
+    },
+    {
+      "name": "six",
+      "symbols": 6,
+      "status_bits": 3,
+      "id_bits": 4,
+      "packed_decoder_bits": 54,
+      "pairs": 36,
+      "answer_checks": 6048,
+      "affected_types": 12,
+      "rows": [
+        "000010000",
+        "011111010",
+        "101111101",
+        "110001001",
+        "000100111",
+        "111000110"
+      ]
+    },
+    {
+      "name": "seven",
+      "symbols": 7,
+      "status_bits": 3,
+      "id_bits": 4,
+      "packed_decoder_bits": 63,
+      "pairs": 36,
+      "answer_checks": 6048,
+      "affected_types": 8,
+      "rows": [
+        "000001000",
+        "011111101",
+        "101111110",
+        "110000100",
+        "011000011",
+        "100100010",
+        "100010001"
+      ]
+    },
+    {
+      "name": "stage 2",
+      "symbols": 7,
+      "status_bits": 3,
+      "id_bits": 4,
+      "packed_decoder_bits": 63,
+      "pairs": 26,
+      "answer_checks": 4368,
+      "affected_types": null,
+      "rows": [
+        "000000000",
+        "011111111",
+        "101111111",
+        "110000000",
+        "000111111",
+        "111011111",
+        "111100000"
+      ]
+    },
+    {
+      "name": "stage 3",
+      "symbols": 10,
+      "status_bits": 4,
+      "id_bits": 4,
+      "packed_decoder_bits": 90,
+      "pairs": 33,
+      "answer_checks": 5544,
+      "affected_types": null,
+      "rows": [
+        "000000000",
+        "011111111",
+        "101111111",
+        "110000000",
+        "000111111",
+        "111011111",
+        "111100000",
+        "000001111",
+        "111110111",
+        "111111000"
+      ]
+    },
+    {
+      "name": "stage 4",
+      "symbols": 13,
+      "status_bits": 4,
+      "id_bits": 4,
+      "packed_decoder_bits": 117,
+      "pairs": 36,
+      "answer_checks": 6048,
+      "affected_types": null,
+      "rows": [
+        "000000000",
+        "011111111",
+        "101111111",
+        "110000000",
+        "000111111",
+        "111011111",
+        "111100000",
+        "000001111",
+        "111110111",
+        "111111000",
+        "000000011",
+        "111111101",
+        "111111110"
+      ]
+    }
+  ],
+  "trace_count": 21,
+  "growth": [
+    {
+      "items": 3,
+      "greedy": 4,
+      "direct": 4,
+      "fresh": 4
+    },
+    {
+      "items": 5,
+      "greedy": 7,
+      "direct": 7,
+      "fresh": 6
+    },
+    {
+      "items": 7,
+      "greedy": 10,
+      "direct": 8,
+      "fresh": 6
+    },
+    {
+      "items": 9,
+      "greedy": 13,
+      "direct": 9,
+      "fresh": 6
+    },
+    {
+      "items": 11,
+      "greedy": 16,
+      "direct": 9,
+      "fresh": 7
+    },
+    {
+      "items": 17,
+      "greedy": 25,
+      "direct": 10,
+      "fresh": 8
+    },
+    {
+      "items": 33,
+      "greedy": 49,
+      "direct": 11,
+      "fresh": 8
+    },
+    {
+      "items": 65,
+      "greedy": 97,
+      "direct": 12,
+      "fresh": 10
+    },
+    {
+      "items": 129,
+      "greedy": 193,
+      "direct": 14,
+      "fresh": 11
+    }
+  ],
+  "oracle": {
+    "fresh_items_at_5_6": [
+      4,
+      10
+    ],
+    "locked_leaves_at_8_9": [
+      6,
+      10
+    ],
+    "planned_leaves_at_7_8": [
+      5,
+      9
+    ]
+  },
+  "example": {
+    "cost": 3,
+    "choice": {
+      "leaf": 6,
+      "word": 2,
+      "types": [
+        [
+          0,
+          6,
+          1,
+          1
+        ],
+        [
+          1,
+          6,
+          0,
+          1
+        ]
+      ],
+      "cost": 3
+    },
+    "recalled": [
+      {
+        "receipt": [
+          0,
+          6,
+          1,
+          1
+        ],
+        "old": 2,
+        "new": 4
+      },
+      {
+        "receipt": [
+          1,
+          6,
+          0,
+          1
+        ],
+        "old": 2,
+        "new": 4
+      }
+    ],
+    "witness": {
+      "selected_id": 6,
+      "word": 2,
+      "old_type": [
+        0,
+        6,
+        1,
+        1
+      ],
+      "new_type": [
+        0,
+        6,
+        1,
+        0
+      ],
+      "first_difference": [
+        "withdraw-primary-v2",
+        "withdraw-backup-v2"
+      ],
+      "old_answer": [
+        "ready",
+        "reserve-6",
+        "none"
+      ],
+      "new_answer": [
+        "hold",
+        "none",
+        "inspect"
+      ]
+    }
+  }
+}

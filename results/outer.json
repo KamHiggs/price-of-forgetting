@@ -1,0 +1,224 @@
+{
+  "small": [
+    {
+      "leaves": 2,
+      "deficit": 0,
+      "accepted": 1,
+      "excluded": 0
+    },
+    {
+      "leaves": 3,
+      "deficit": 1,
+      "accepted": 12,
+      "excluded": 0
+    },
+    {
+      "leaves": 4,
+      "deficit": 2,
+      "accepted": 72,
+      "excluded": 24
+    },
+    {
+      "leaves": 5,
+      "deficit": 3,
+      "accepted": 240,
+      "excluded": 400
+    },
+    {
+      "leaves": 6,
+      "deficit": 4,
+      "accepted": 360,
+      "excluded": 3480
+    }
+  ],
+  "larger": [
+    {
+      "items": 13,
+      "suffix": 4,
+      "changes": 5,
+      "row_limit": 4,
+      "rows_used": [
+        2,
+        1,
+        0,
+        2
+      ],
+      "price": 1382,
+      "lower_bound": 1382
+    },
+    {
+      "items": 16,
+      "suffix": 4,
+      "changes": 8,
+      "row_limit": 4,
+      "rows_used": [
+        2,
+        3,
+        1,
+        2
+      ],
+      "price": 3625,
+      "lower_bound": 3625
+    },
+    {
+      "items": 24,
+      "suffix": 4,
+      "changes": 16,
+      "row_limit": 4,
+      "rows_used": [
+        4,
+        4,
+        4,
+        4
+      ],
+      "price": 7900,
+      "lower_bound": 7900
+    },
+    {
+      "items": 38,
+      "suffix": 6,
+      "changes": 16,
+      "row_limit": 15,
+      "rows_used": [
+        5,
+        3,
+        1,
+        7
+      ],
+      "price": 5039,
+      "lower_bound": 5039
+    },
+    {
+      "items": 52,
+      "suffix": 6,
+      "changes": 30,
+      "row_limit": 15,
+      "rows_used": [
+        7,
+        11,
+        8,
+        4
+      ],
+      "price": 12115,
+      "lower_bound": 12115
+    },
+    {
+      "items": 82,
+      "suffix": 6,
+      "changes": 60,
+      "row_limit": 15,
+      "rows_used": [
+        15,
+        15,
+        15,
+        15
+      ],
+      "price": 28736,
+      "lower_bound": 28736
+    },
+    {
+      "items": 129,
+      "suffix": 8,
+      "changes": 57,
+      "row_limit": 56,
+      "rows_used": [
+        15,
+        9,
+        13,
+        20
+      ],
+      "price": 19519,
+      "lower_bound": 19519
+    },
+    {
+      "items": 184,
+      "suffix": 8,
+      "changes": 112,
+      "row_limit": 56,
+      "rows_used": [
+        31,
+        27,
+        26,
+        28
+      ],
+      "price": 46710,
+      "lower_bound": 46710
+    },
+    {
+      "items": 296,
+      "suffix": 8,
+      "changes": 224,
+      "row_limit": 56,
+      "rows_used": [
+        56,
+        56,
+        56,
+        56
+      ],
+      "price": 103551,
+      "lower_bound": 103551
+    },
+    {
+      "items": 465,
+      "suffix": 10,
+      "changes": 211,
+      "row_limit": 210,
+      "rows_used": [
+        62,
+        55,
+        40,
+        54
+      ],
+      "price": 66249,
+      "lower_bound": 66249
+    },
+    {
+      "items": 674,
+      "suffix": 10,
+      "changes": 420,
+      "row_limit": 210,
+      "rows_used": [
+        109,
+        108,
+        104,
+        99
+      ],
+      "price": 168283,
+      "lower_bound": 168283
+    },
+    {
+      "items": 1094,
+      "suffix": 10,
+      "changes": 840,
+      "row_limit": 210,
+      "rows_used": [
+        210,
+        210,
+        210,
+        210
+      ],
+      "price": 392287,
+      "lower_bound": 392287
+    }
+  ],
+  "counterexample": {
+    "items": 7,
+    "extra": 2,
+    "minimum_types": 6,
+    "minimum_price_at_six_types": 204,
+    "more_changes": {
+      "types": 8,
+      "price": 8,
+      "columns": [
+        "001101",
+        "010101",
+        "011001",
+        "011010",
+        "111000",
+        "001011",
+        "101001"
+      ]
+    },
+    "warning": "Minimizing the number of types can sacrifice total price."
+  }
+}

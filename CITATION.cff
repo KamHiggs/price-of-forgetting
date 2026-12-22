@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite the exact version or commit."
+title: "The Price of Forgetting"
+type: software
+authors:
+  - family-names: Higgs
+    given-names: Kamden
+    affiliation: Higgs AI
+version: 0.1.0
+keywords:
+  - covering arrays
+  - extremal combinatorics
+  - formal verification
+  - Lean
+  - functional compression
+abstract: >-
+  Exact recall costs for upgrading a four-row binary covering array
+  on a book graph to a complete graph with an even row budget.
+  Includes formal proofs, synthetic controls and an offline demonstration.

@@ -1,0 +1,3 @@
+# Third exploratory extension · after the four slots fill up
+
+Selected after proving the exact threshold. Conjecture for 2m added rows. If k exceeds B+4D then the minimum number of legacy types recalled is 4k−4B−8D, up to maximum fresh capacity. To improve the lower bound, pair one rising and one falling position. Among the leaves with at most one edit inside that pair, the possible old prefixes form a chain of length three. The product with the suffix cube has width B+2D. Use two such pairs. For achievability, add further half-weight columns modulo complementation at a cost of two leaf-cell changes each. Keep this extension distinct from the original protocol.

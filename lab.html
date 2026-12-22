@@ -1,0 +1,336 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>The Price of Forgetting · Higgs AI Research</title>
+<style>
+:root{color-scheme:dark;--paper:#fff3d9;--soft:#d4c3ab;--gold:#f8c772;--faint:#99866c;--wire:#644624;--green:#a6e7cc;--red:#ffa28d;--mono:ui-monospace,'SF Mono',Menlo,monospace;--serif:'Iowan Old Style',Baskerville,'Times New Roman',serif}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(ellipse 850px 580px at 75% 12%,#38220e80,transparent),#0d0906;color:var(--paper);font:16px/1.56 -apple-system,BlinkMacSystemFont,'Segoe UI',Arial,sans-serif}
+main,header,footer{width:min(1140px,92%);margin:auto}
+header,footer,.row,.top,.actions,.price,.axis,.stage{display:flex;align-items:center;justify-content:space-between;gap:16px}
+header{height:84px;border-bottom:1px solid #4b351e}
+footer{padding:32px 0;color:var(--soft);font-size:13px}
+.brand{display:flex;align-items:center;gap:12px;font:24px var(--serif);letter-spacing:-.6px}
+.seal{display:grid;place-content:center;color:var(--gold);border:1px solid var(--gold);height:38px;width:38px;border-radius:100%;font:27px var(--serif);box-shadow:inset 0 0 0 3px #140d06,inset 0 0 0 4px #805825}
+.over,.small,.mono,.steps,.index{font:12px/1.5 var(--mono);letter-spacing:.08em;text-transform:uppercase}
+.over,.index{color:var(--gold)}
+.online{display:inline-flex;align-items:center;gap:9px}
+.online:before{content:"";width:7px;height:7px;background:var(--green);border-radius:50%;box-shadow:0 0 13px #75e3b0}
+h1,h2,h3,p{margin:0}
+h1,h2,h3,.amount,.status{font-family:var(--serif);font-weight:400;line-height:1.02;letter-spacing:-.043em}
+h1{font-size:clamp(54px,6.8vw,88px);margin:21px 0}
+em{color:var(--gold)}
+h2{font-size:clamp(39px,4.35vw,63px);margin:13px 0 19px}
+h3{font-size:31px}
+p{color:var(--soft);max-width:62ch}
+b,strong{color:var(--paper)}
+.hero,.split{display:grid;grid-template-columns:.92fr 1.22fr;gap:clamp(25px,5vw,80px);align-items:center}
+.hero{padding:62px 0 60px}
+.intro>p{font-size:clamp(17px,1.45vw,20px);max-width:42ch}
+.flow{margin-top:26px;display:flex;gap:9px;align-items:center;flex-wrap:wrap}
+.tag{padding:6px 10px;border-radius:5px;background:#271a0c;color:var(--gold);border:1px solid #68441c;font:13px var(--mono)}
+.box{background:radial-gradient(ellipse 100% 72% at 5% 0,#40260f82,transparent),linear-gradient(141deg,#21160c,#140e09);border:1px solid #6f4c23;box-shadow:inset 0 1px #ffc47623,0 16px 60px #0004;border-radius:21px;padding:clamp(17px,2.2vw,32px);min-width:0}
+.deck{position:relative;isolation:isolate;overflow:hidden}
+.deck:before{content:"";width:380px;height:380px;position:absolute;right:-175px;top:-210px;border-radius:50%;background:repeating-conic-gradient(#f8ca6c66 0deg 1deg,transparent 1deg 6deg);mask-image:radial-gradient(circle,transparent 60%,#000 60% 64%,transparent 64%);z-index:-1}
+.steps{color:var(--soft)}
+.receipt{margin:25px 0 17px;display:grid;grid-template-columns:1fr 1fr;border-radius:11px;border:1px solid #604322;background:#0d0906;position:relative}
+.badge{padding:15px 18px}
+.badge+.badge{border-left:1px dashed #604322}
+.amount{font-size:48px;color:var(--gold);font-variant-numeric:tabular-nums}
+.small{color:#d0b991;font-size:11px}
+.badge .small{display:block;margin-bottom:5px}
+.circuits{display:flex;align-items:center;gap:6px;margin:10px 0}
+.bit{display:block;border-radius:50%;width:10px;height:10px;border:1px solid #a5743f;background:#2e2013}
+.bit.on{background:var(--gold);box-shadow:0 0 9px #f8c5788a}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.tile{border-left:2px solid var(--green);background:#9fdaca09;padding:10px 14px;min-width:0;border-radius:0 7px 7px 0}
+.tile.hold{border-color:var(--red);background:#ff9e8a0b}
+.tile .status{display:block;font-size:36px;margin:6px 0;color:var(--green)}
+.tile.hold .status{color:var(--red)}
+.why{font-size:14px;color:var(--soft)}
+.explain{font-size:15px;min-height:4.9em;margin:16px auto 12px}
+.actions{gap:10px}
+button,select{appearance:none;font:inherit;cursor:pointer;color:var(--paper);border:1px solid #74532a;background:#27190d;border-radius:10px;min-height:46px;padding:11px 17px;line-height:1.3;transition:background .16s,transform .16s}
+button:hover,select:hover{background:#3b2611}
+button:active{transform:translateY(1px)}
+button:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid var(--green);outline-offset:4px}
+.mainBtn{background:linear-gradient(164deg,#ffe7ab,#e7a747);color:#231505;box-shadow:inset 0 1px 0 #fff1cf,0 3px #81521a;font-weight:650;border-color:#ffda87;display:flex;align-items:center;gap:13px;justify-content:space-between;flex:1;text-align:left}
+.mainBtn:hover{background:linear-gradient(164deg,#fff2cd,#f2be67)}
+.mainBtn:after{content:'→';font-size:23px;line-height:1}
+.ghost{background:transparent;color:var(--soft);font-size:14px}
+section+section{border-top:1px solid #4b351e;padding:55px 0}
+.split{grid-template-columns:1fr 1.05fr;align-items:start}
+.buttons{display:flex;gap:8px;margin:25px 0 21px}
+.buttons button{padding:10px 0;flex:1;font:21px var(--mono)}
+button[aria-pressed=true]{color:#201303;background:var(--gold);border-color:var(--gold);box-shadow:inset 0 1px 2px #ffeac7}
+.figure{display:grid;grid-template-columns:repeat(3,1fr);border-bottom:1px solid #51351e;padding-bottom:20px;margin-bottom:16px;gap:9px}
+.figure .amount{display:block;margin-bottom:5px}
+.grid{display:grid;grid-template-columns:repeat(10,1fr);text-align:center;gap:5px;align-items:center;margin:16px 0}
+.dot,.head{display:grid;place-items:center;height:26px;font:12px var(--mono);border-radius:4px}
+.head{color:#efca92}
+.dot{background:#362716;color:#cdb693}
+.dot.one{background:#a57436;color:#fff7d7}
+.dot.changed{background:#8d4231;color:#fff3dd;outline:1px solid var(--red)}
+.dot.suffix{background:#26201a;color:#cbbfa9}
+.dot.one.suffix{background:#645138;color:#fff3dd}
+.after{margin-top:7px}
+.key,.legend{display:flex;align-items:center;flex-wrap:wrap;gap:13px;font-size:13px;color:var(--soft)}
+.key{gap:7px}
+.swatch{width:11px;height:11px;display:inline-block;border:1px solid #8e703e;border-radius:2px}
+.swatch.changed{background:#8d4231;border-color:var(--red)}
+.swatch.extra{background:#645138}
+.smallNote{font-size:14px;margin-top:13px}
+details{margin-top:18px;border-top:1px solid #4e361e;padding-top:14px}
+summary{cursor:pointer;color:var(--gold);font-size:15px}
+details p{font-size:14px;margin-top:12px}
+.protect{display:flex;gap:7px;flex-wrap:wrap;margin:18px 0}
+.protect button{flex:1;font:16px var(--mono);padding:10px;min-width:39px}
+.price{align-items:end;flex-wrap:wrap;margin:18px 0;border-bottom:1px solid #5d4020;padding-bottom:16px}
+#plan{min-height:72px}
+.stage{align-items:flex-start}
+.ladder{margin:22px 0;display:grid;gap:16px}
+.bar{height:8px;background:#34271a;border-radius:6px;overflow:hidden;margin-top:7px}
+.fill{height:100%;border-radius:6px;background:linear-gradient(to right,#8b5724,#f7c773);transition:width .3s}
+select{background:#211609;padding:10px 15px;appearance:auto}
+.abs{padding:23px 0 0;font-size:14px}
+.closer{border-top:1px solid #543c22;border-bottom:1px solid #543c22;display:flex;justify-content:space-between;align-items:center;gap:30px}
+.closer h2{font-size:41px}
+.closer p{max-width:54ch}
+@media(max-width:850px){.hero,.split{grid-template-columns:1fr;gap:28px}.intro>p,p{max-width:100%}.hero,section+section{padding:36px 0}.flow{display:none}.closer{display:block}.explain{min-height:unset}.deck{max-width:650px}.brand{font-size:21px}header{height:70px}.intro h1{font-size:clamp(45px,9vw,70px)}.intro h1 br{display:none}}
+@media(max-width:530px){header .small{font-size:10px}.brand span:last-child{display:none}.brand{gap:6px}.hero{padding-top:27px}.box{border-radius:15px}.amount{font-size:38px}.tile{padding:10px}.tile .status{font-size:30px}.tile .small,.small,.over,.steps{font-size:10px}.badge{padding:11px}.grid{gap:4px}.actions button{padding:12px;font-size:14px}.why,.smallNote{font-size:13px}.receipt{margin:18px 0 14px}footer{display:block}footer span{display:block;margin-bottom:8px}.stage{flex-wrap:wrap}.figure{gap:5px}.intro>p{font-size:16px}.dot,.head{height:23px}.top{gap:6px}.closer h2{font-size:34px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+#chart{width:100%;height:auto;margin-top:20px;display:block}
+#chart text{font:12px var(--mono);fill:#f8dbad}
+#chart .faint{stroke:#654725;stroke-width:1}
+#chart #path{stroke:var(--gold);stroke-width:3.5;fill:none;stroke-linejoin:round}
+#chart #guide{fill:none;stroke:var(--green);stroke-width:1;stroke-dasharray:4,4}
+#point{fill:var(--gold);stroke:#170f09;stroke-width:3}
+#spareBox{border-top:1px solid var(--wire);margin-top:14px;padding-top:17px}
+#spareBox[hidden]{display:none}
+#spares{width:100%;height:34px;accent-color:var(--green);cursor:pointer;margin:8px 0 2px}
+#spareCount,#saved{color:var(--green)}
+#altpoint{fill:var(--green);stroke:#170f09;stroke-width:2}
+#bridge{stroke:var(--green);stroke-width:3;stroke-dasharray:3 3;fill:none}
+#jobs{width:100%;height:34px;accent-color:var(--gold);cursor:pointer;margin:10px 0 4px}
+#costnote{min-height:3.1em}
+</style></head>
+<body>
+<header><div class="brand"><span class="seal" aria-hidden="true">H</span> Higgs AI <span>&nbsp; / &nbsp; Research</span></div><span class="small online">Offline lab · 01</span></header>
+<main>
+<noscript>Enable JavaScript locally to explore this demonstration. No network connection is needed.</noscript>
+<section class="hero">
+<div class="intro">
+<span class="over">01 &nbsp; / &nbsp; A handoff experiment</span>
+<h1>The price of <br><em>forgetting.</em></h1>
+<p>Two agents pass a release check to the next shift. One keeps the job ID. The other keeps a short code. Both reports say the build is ready.</p>
+<p style="margin-top:16px"><strong>Now change the codebook.</strong> What happens to a receipt that was issued yesterday?</p>
+<div class="flow" aria-hidden="true"><span class="tag">Same job</span>+<span class="tag">Same code</span>→<span class="tag">Same meaning?</span></div>
+</div>
+<div class="box deck" aria-label="Release simulator">
+<div class="top"><span class="over">Incoming receipt</span><span class="steps" id="step">01 / 04</span></div>
+<div aria-live="polite" aria-atomic="true">
+<div class="receipt"><div class="badge"><span class="small">Job ID</span><div class="amount" id="id"></div></div><div class="badge"><span class="small">Receipt code</span><div class="row"><div class="amount" id="word"></div><div class="circuits" id="lights" aria-hidden="true"></div></div></div></div>
+<div class="pair"><div class="tile" id="first"><span class="small">Correct record</span><span class="status"></span><span class="why"></span></div>
+<div class="tile" id="second"><span class="small">New decoder</span><span class="status"></span><span class="why"></span></div></div>
+<p id="explain" class="explain"></p></div>
+<div class="actions"><button class="mainBtn" id="next">Withdraw primary</button><button class="ghost" id="reset">Reset</button></div>
+</div></section>
+<section class="split">
+<div>
+<span class="over">02 &nbsp; / &nbsp; The cost of changing a meaning</span>
+<h2>How many old receipts<br> <em>must change?</em></h2>
+<p>We started with nine jobs and 15 allowed pairs. The new system must handle all 36 pairs. Each old pair had four possible reports, giving us 60 types of receipt.</p>
+<p class="smallNote">Choose how many different codes the new system may use.</p>
+<div class="buttons" id="choose" role="group" aria-label="Number of codes"></div>
+<div aria-live="polite"><div class="figure"><div><span class="amount" id="reissue"></span><span class="small">Types to replace</span></div><div><span class="amount" id="keep"></span><span class="small">Types kept</span></div><div><span class="amount" id="bits"></span><span class="small">Code bits</span></div></div>
+<p id="trade"></p></div>
+<details><summary>What the proof assumes</summary><p>The receiver knows the selected job ID and one code, with no version clue. The sender sees a pair and two yes/no reserve checks. It must choose the code before knowing which job the receiver will check. Every combination has to work. The four ID bits and shared decoder cost extra.</p><p>One type can represent many issued copies. A safe replacement requires retiring or replacing every old copy of an affected type. If the generation can be identified reliably, separate versioned decoders may be easier.</p></details>
+</div>
+<div class="box"><div class="top"><span class="over">The decoder</span><span class="small">Columns · job IDs</span></div>
+<div id="grid" class="grid" role="table" aria-label="Decoder bits by code and job"></div>
+<div class="legend"><span class="key"><span class="swatch"></span>Old row</span><span class="key"><span class="swatch changed"></span>Changed *</span><span class="key"><span class="swatch extra"></span>Added row</span></div>
+<p class="smallNote" id="matrixText"></p>
+</div>
+</section>
+<section class="split">
+<div><span class="over">03 &nbsp; / &nbsp; The repair planner</span>
+<h2>What if some records<br> <em>can’t be recalled?</em></h2>
+<p>Keep the eight-code limit. The two central jobs are 0 and 1. Each of the seven others has four possible edit positions. These 28 choices are enough to find a cheapest repair.</p>
+<p class="smallNote">Try protecting job 6, then protect every job. Prices in this lab are fictional.</p></div>
+<div class="box"><div class="top"><span class="over">Protect a job</span><button class="ghost" id="clear">Clear</button></div>
+<div class="protect" id="locks" role="group" aria-label="Jobs to protect"></div>
+<div aria-live="polite"><div class="price"><span class="small" id="summary"></span><strong class="amount" id="cost"></strong></div>
+<p id="plan"></p></div>
+<p class="smallNote">The input already protects one receipt on jobs 0 and 3. The default plan is independently certified in Lean. Other selections use the same table of alternatives.</p></div>
+</section>
+<section class="split">
+<div><span class="over">04 &nbsp; / &nbsp; Growing the network</span>
+<h2>Small today.<br><em>Expensive tomorrow.</em></h2>
+<p>Imagine adding two new central jobs each round. If you always use the fewest codes immediately and freeze every old row, those choices can accumulate.</p>
+<p class="smallNote">Compare that policy with one direct expansion, or starting over. Each bar counts available code values. The width in bits tells a different story.</p>
+</div>
+<div class="box"><div class="stage"><label for="size" class="over">Number of jobs</label><select id="size"></select></div><div id="bars" class="ladder"></div><p class="smallNote" id="growth" aria-live="polite"></p></div>
+</section>
+<section class="split">
+<div><span class="over">05 &nbsp; / &nbsp; The research result</span>
+<h2>When the price<br> <em>doubles.</em></h2>
+<p>Keep the same starting structure with two central jobs. Now vary the number of jobs in the original network. Allow exactly eight codes after the upgrade.</p>
+<p class="smallNote">Up to eight jobs, every old receipt can survive. From nine through 24, each additional job costs two replacements. From 25 through 35, the next job costs four. At 36, eight codes can’t cover all possible reports.</p>
+<details><summary>Why the jump?</summary><p>Six jobs can keep all four of their old entries alongside the two central jobs. Then each of the four old code positions has space for four more jobs that change just one entry. Once those 16 slots fill, even the best plan pays for two changed entries per additional job.</p><p>Lean checks the rule for all even table sizes from six onward. This chart shows only the eight-code case.</p></details>
+<p class="smallNote">Now give the issuer another option. Keep old IDs readable and assign spare IDs to new records for selected jobs. Try nine jobs and one spare. Then try 25 jobs and move from seven to eight spares. Watch the address width.</p>
+<details><summary>How could we avoid a recall?</summary><p>In the nine-job example, four address bits allow 16 IDs. We tried giving new receipts for job 8 a spare ID, 9. Every old receipt survived, and the short code still fit in three bits. The sender now needs to know which ID to issue. This changes the rules of the experiment. Even remapping all jobs cannot lower the cost further if each new ID is determined by the job alone.</p></details>
+</div>
+<div class="box">
+<div class="top"><label for="jobs" class="over">Original jobs</label><strong id="itemCount" class="amount"></strong></div>
+<svg id="chart" viewBox="0 0 410 220" role="img" aria-label="Minimum receipt types to replace for a final table with eight codes. The line rises after eight jobs and rises faster after 24.">
+<g class="faint"><path d="M35 16 V188 H390M35 116 H390M35 17 H390" fill="none"/><path d="M90.47 17V188 M267.97 17V188" stroke-dasharray="3 6"/></g>
+<text x="4" y="21">76</text><text x="4" y="120">32</text><text x="12" y="192">0</text><text x="32" y="210">3</text><text x="87" y="210">8</text><text x="261" y="210">24</text><text x="379" y="210">35</text>
+<polyline id="path" points=""/><path id="guide"/><path id="bridge"/><circle id="point" r="7"/><rect id="altpoint" width="11" height="11" rx="2"/>
+</svg>
+<input id="jobs" type="range" min="3" max="36" value="25">
+<p id="costnote" aria-live="polite"></p>
+<div id="spareBox">
+<div class="top"><label class="over" for="spares">Extra IDs for new receipts</label><strong id="spareCount" class="mono"></strong></div>
+<input id="spares" type="range" min="0" max="22" value="1">
+<p aria-live="polite"><b id="saved"></b> <span id="widthnote"></span></p>
+<p class="smallNote">Gold marks the original cost. When extra IDs help, a green square shows the lower cost. Only an issuer that can tell old records from new ones may use this shortcut.</p>
+</div>
+</div>
+</section>
+<section class="closer"><h2>Remember <em>what<br> could change.</em></h2><p>A handoff can look correct right up to the moment the evidence changes. This experiment shows how to find that moment, and when a smaller codebook requires retiring earlier promises.</p></section>
+</main>
+<footer><span>Kamden Higgs &nbsp; / &nbsp; Higgs AI Research</span><span>Constructed examples · No network or model calls</span></footer>
+<script>
+"use strict";
+const lab={"curve":{"3":0,"4":0,"5":0,"6":0,"7":0,"8":0,"9":2,"10":4,"11":6,"12":8,"13":10,"14":12,"15":14,"16":16,"17":18,"18":20,"19":22,"20":24,"21":26,"22":28,"23":30,"24":32,"25":36,"26":40,"27":44,"28":48,"29":52,"30":56,"31":60,"32":64,"33":68,"34":72,"35":76},"story":[{"word":2,"expected":["ready","primary-v2","none"],"actual":["ready","primary-v2","none"]},{"word":2,"expected":["ready","backup-v2","none"],"actual":["ready","backup-v2","none"]},{"word":2,"expected":["ready","reserve-6","none"],"actual":["hold","none","inspect"]},{"word":4,"expected":["ready","reserve-6","none"],"actual":["ready","reserve-6","none"]}],"selected":6,"options":[{"leaf":2,"word":0,"cost":60,"price":[38,22],"targets":[4,4]},{"leaf":2,"word":1,"cost":46,"price":[14,32],"targets":[4,4]},{"leaf":2,"word":2,"cost":87,"price":[48,39],"targets":[4,4]},{"leaf":2,"word":3,"cost":46,"price":[31,15],"targets":[4,4]},{"leaf":3,"word":0,"cost":null,"price":[null,49],"targets":[4,4]},{"leaf":3,"word":1,"cost":59,"price":[41,18],"targets":[4,4]},{"leaf":3,"word":2,"cost":59,"price":[34,25],"targets":[4,4]},{"leaf":3,"word":3,"cost":59,"price":[17,42],"targets":[4,4]},{"leaf":4,"word":0,"cost":86,"price":[51,35],"targets":[4,4]},{"leaf":4,"word":1,"cost":72,"price":[27,45],"targets":[4,4]},{"leaf":4,"word":2,"cost":31,"price":[20,11],"targets":[4,4]},{"leaf":4,"word":3,"cost":72,"price":[44,28],"targets":[4,4]},{"leaf":5,"word":0,"cost":58,"price":[37,21],"targets":[4,4]},{"leaf":5,"word":1,"cost":44,"price":[13,31],"targets":[4,4]},{"leaf":5,"word":2,"cost":85,"price":[47,38],"targets":[4,4]},{"leaf":5,"word":3,"cost":44,"price":[30,14],"targets":[4,4]},{"leaf":6,"word":0,"cost":71,"price":[23,48],"targets":[4,4]},{"leaf":6,"word":1,"cost":57,"price":[40,17],"targets":[4,4]},{"leaf":6,"word":2,"cost":3,"price":[1,2],"targets":[4,4]},{"leaf":6,"word":3,"cost":57,"price":[16,41],"targets":[4,4]},{"leaf":7,"word":0,"cost":84,"price":[50,34],"targets":[4,4]},{"leaf":7,"word":1,"cost":70,"price":[26,44],"targets":[4,4]},{"leaf":7,"word":2,"cost":70,"price":[19,51],"targets":[4,4]},{"leaf":7,"word":3,"cost":70,"price":[43,27],"targets":[4,4]},{"leaf":8,"word":0,"cost":56,"price":[36,20],"targets":[4,4]},{"leaf":8,"word":1,"cost":42,"price":[12,30],"targets":[4,4]},{"leaf":8,"word":2,"cost":83,"price":[46,37],"targets":[4,4]},{"leaf":8,"word":3,"cost":42,"price":[29,13],"targets":[4,4]}],"growth":[{"items":3,"greedy":4,"direct":4,"fresh":4},{"items":5,"greedy":7,"direct":7,"fresh":6},{"items":7,"greedy":10,"direct":8,"fresh":6},{"items":9,"greedy":13,"direct":9,"fresh":6},{"items":11,"greedy":16,"direct":9,"fresh":7},{"items":17,"greedy":25,"direct":10,"fresh":8},{"items":33,"greedy":49,"direct":11,"fresh":8},{"items":65,"greedy":97,"direct":12,"fresh":10},{"items":129,"greedy":193,"direct":14,"fresh":11}],"tables":{"9":{"name":"locked","symbols":9,"status_bits":4,"id_bits":4,"packed_decoder_bits":81,"pairs":36,"answer_checks":6048,"affected_types":0,"rows":["000000000","011111111","101111111","110000000","001111000","001000111","000100100","000010010","000001001"]},"8":{"name":"reissue","symbols":8,"status_bits":3,"id_bits":4,"packed_decoder_bits":72,"pairs":36,"answer_checks":6048,"affected_types":2,"rows":["000000000","011111111","101111011","110000000","100001111","100110101","101010110","101101100"]},"6":{"name":"six","symbols":6,"status_bits":3,"id_bits":4,"packed_decoder_bits":54,"pairs":36,"answer_checks":6048,"affected_types":12,"rows":["000010000","011111010","101111101","110001001","000100111","111000110"]},"7":{"name":"seven","symbols":7,"status_bits":3,"id_bits":4,"packed_decoder_bits":63,"pairs":36,"answer_checks":6048,"affected_types":8,"rows":["000001000","011111101","101111110","110000100","011000011","100100010","100010001"]}}};
+const $=id=>document.getElementById(id);
+function add(parent,kind,cls,text) {
+  const el=document.createElement(kind); el.className=cls; el.textContent=text; parent.append(el); return el;
+}
+let step=0;
+function tile(id,result){
+  const t=$(id),hold=result[0]==="hold";
+  t.classList.toggle("hold",hold);
+  t.querySelector(".status").textContent=hold?"Hold":"Ready";
+  t.querySelector(".why").textContent=hold?"Inspect the job":({"primary-v2":"Primary report","backup-v2":"Backup report"}[result[1]]||"Reserve check");
+}
+function paint(){
+ const s=lab.story[step];
+ $("id").textContent=lab.selected;
+ $("word").textContent=s.word;
+ $("step").textContent="0"+(step+1)+" / 04";
+ $("lights").replaceChildren();
+ for(let i=2;i>=0;i--) add($("lights"),"span","bit"+((s.word>>i)&1?" on":""),"");
+ tile("first",s.expected);tile("second",s.actual);
+ $("explain").textContent=[
+ "The primary report is active. The new decoder agrees with the old record. Withdraw that report and see what remains.",
+ "Both still agree. The backup report is holding the decision together. What happens if it’s withdrawn too?",
+ "Now they disagree. Code 2 used to mean this job had a reserve check. The new table says it doesn’t. Nothing in the receipt tells us its age.",
+ "Code 4 preserves the reserve check for this old report. Both readings agree again. Every affected copy needs that same care."][step];
+ $("next").textContent=["Withdraw primary","Withdraw backup","Reissue receipt","Replay"][step];
+}
+$("next").onclick=()=>{step=(step+1)%4;paint()};
+$("reset").onclick=()=>{step=0;paint()};
+paint();
+function show(n){
+ const tbl=lab.tables[n],base=lab.tables[9].rows;
+ for(const btn of $("choose").children)btn.setAttribute("aria-pressed",String(+btn.textContent===n));
+ $("reissue").textContent=tbl.affected_types;
+ $("keep").textContent=60-tbl.affected_types;
+ $("bits").textContent=tbl.status_bits;
+ $("trade").textContent=({
+  9:"All 60 types stay valid. A ninth code takes the fixed-width field from three bits to four.",
+  8:"Replacing just two types gets us down to three bits. Replacing one can never be enough.",
+  7:"The decoder saves one more row, but the field still needs three bits. Eight receipt types must be replaced.",
+  6:"Six codes is the smallest possible table. Twelve types must be replaced. Five codes cannot cover the new pairs."
+ })[n];
+ const grid=$("grid");grid.replaceChildren();
+ function startRow(){
+   const line=add(grid,"div","","");line.style.display="contents";line.setAttribute("role","row");return line;
+ }
+ const header=startRow();
+ for(let i=-1;i<9;i++)add(header,"span","head",i<0?"#":i).setAttribute("role","columnheader");
+ let count=0;
+ tbl.rows.forEach((row,j)=>{
+   const line=startRow();
+   add(line,"span","head"+(j===4?" after":""),j).setAttribute("role","rowheader");
+   [...row].forEach((v,i)=>{
+     const edit=j<4&&base[j][i]!==v;
+     if(edit) count++;
+     const cell=add(line,"span","dot"+(v==="1"?" one":"")+(edit?" changed":"")+(j>=4?" suffix":"")+(j===4?" after":""),v+(edit?"*":""));
+     cell.setAttribute("role","cell");
+     cell.setAttribute("aria-label","Code "+j+", job "+i+", reserve "+(v==="1"?"present":"absent")+(edit?", changed":""));
+   });
+ });
+ $("matrixText").textContent=(count===0?"No old cells changed.":count===1?"One old cell changed.":count+" old cells changed.")+" Each row is one code. A 1 means a reserve check is on file. The asterisk marks a changed meaning.";
+}
+for(const n of [9,8,7,6]){
+ const btn=add($("choose"),"button","",n);btn.setAttribute("aria-label",n+" codes");btn.onclick=()=>show(n);
+}
+show(8);
+const blocked=new Set();
+function price(){
+ for(const b of $("locks").children)b.setAttribute("aria-pressed",String(blocked.has(+b.textContent)));
+ const options=lab.options.filter(x=>x.cost!==null&&!blocked.has(x.leaf)).sort((a,b)=>a.cost-b.cost);
+ $("summary").textContent=options.length+" eligible / 28";
+ if(!options.length){
+   $("cost").textContent="Hold";
+   $("plan").textContent="No eight-code plan can honor these protections. Keep nine codes or use a reliable version signal.";
+   return;
+ }
+ const x=options[0];
+ $("cost").textContent=x.cost+" units";
+ $("plan").textContent="Change job "+x.leaf+" at code "+x.word+". Replace the old receipt for pair 0–"+x.leaf+" with code "+x.targets[0]+", and the one for 1–"+x.leaf+" with code "+x.targets[1]+". Cost is "+x.price.join(" + ")+".";
+}
+for(let i=2;i<=8;i++){
+ const b=add($("locks"),"button","",i);b.setAttribute("aria-label","Protect job "+i);b.onclick=()=>{if(blocked.has(i))blocked.delete(i);else blocked.add(i);price()};
+}
+$("clear").onclick=()=>{blocked.clear();price()};price();
+for(const row of lab.growth)add($("size"),"option","",row.items);
+function growth(){
+ const g=lab.growth.find(x=>x.items===+$("size").value);
+ const bits=n=>Math.ceil(Math.log2(n));
+ const max=Math.max(g.greedy,g.direct,g.fresh);
+ $("bars").replaceChildren();
+ for(const [label,n] of [["Every round",g.greedy],["One expansion",g.direct],["Fresh start",g.fresh]]){
+  const line=add($("bars"),"div","",""),head=add(line,"div","row","");
+  add(head,"span","",label);add(head,"strong","",n+" codes · "+bits(n)+" bits");
+  const bar=add(line,"div","bar","");bar.setAttribute("aria-hidden","true");
+  add(bar,"div","fill","").style.width=100*n/max+"%";
+ }
+ $("growth").textContent="Repeated upgrades cost "+(bits(g.greedy)-bits(g.direct))+" extra bits per code compared with one expansion. The job ID needs another "+bits(g.items)+" bits in all three cases.";
+}
+$("size").value="129";$("size").onchange=growth;growth();
+const xy=(x,y)=>[35+(x-3)*355/32,188-y*2.25];
+$("path").setAttribute("points",Object.entries(lab.curve).map(([i,v])=>xy(+i,v).join(",")).join(" "));
+function graph(){
+ const n=+$("jobs").value,y=lab.curve[n];
+ $("itemCount").textContent=n;
+ $("spareBox").hidden=y===undefined;
+ $("altpoint").style.display=$("bridge").style.display="none";
+ $("point").style.display=$("guide").style.display=y===undefined?"none":"";
+ if(y===undefined){
+   $("costnote").textContent="Impossible. Eight codes can cover at most 35 jobs, even with a fresh start.";
+   return;
+ }
+ const [x,h]=xy(n,y);
+ $("spares").max=String(n-3);
+ $("spares").disabled=n===3;
+ const p=+$("spares").value, after=lab.curve[n-p], delta=y-after;
+ const [,low]=xy(n,after);
+ if(delta>0){
+   $("altpoint").style.display=$("bridge").style.display="";
+   $("bridge").setAttribute("d","M"+x+" "+h+"V"+low);
+   $("altpoint").setAttribute("x",x-5.5); $("altpoint").setAttribute("y",low-5.5);
+ }
+ $("spareCount").textContent=p;
+ $("saved").textContent=after+" to replace. "+delta+" saved.";
+ const bits=Math.ceil(Math.log2(n)),w=Math.ceil(Math.log2(n+p));
+ $("widthnote").textContent=w===bits?"The address still fits in "+bits+" bits.":"The address grows from "+bits+" to "+w+" bits.";
+ $("point").setAttribute("cx",x);$("point").setAttribute("cy",h);$("guide").setAttribute("d","M35 "+h+"H"+x+"V188");
+ $("costnote").textContent=y+" of "+(4*(2*n-3))+" old types must be replaced. "+(n<=8?"All old meanings can survive.":"That’s "+(y-lab.curve[n-1])+" more than the "+(n-1)+"-job case.");
+}
+$("spares").oninput=$("jobs").oninput=graph;graph();
+</script></body></html>
